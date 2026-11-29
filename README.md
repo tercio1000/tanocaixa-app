@@ -1,2 +1,2 @@
 # tanocaixa-app
-Gestão financeira para micro empresadio
+Gestão financeira para micro empresario
