@@ -2,8 +2,9 @@
 <!-- ============================================================
   ARQUIVO: app/telas/cadastro.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto do cadastro do gestor. Tela pública (sem menu).
-  REGRA: o cadastro só é liberado depois da confirmação por WhatsApp ou e-mail.
+  FUNÇÃO: Cadastro do gestor. Tela pública (sem menu).
+  REGRA: o acesso só é liberado depois da confirmação por e-mail
+         (WhatsApp fica para uma versão futura).
 ============================================================ -->
 <html lang="pt-BR">
 
@@ -38,7 +39,7 @@
         <label for="cpf">CPF</label>
         <input id="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00">
 
-        <label for="email">E-mail</label>
+        <label for="email">E-mail (você vai confirmar por ele)</label>
         <input id="email" type="email" autocomplete="email">
 
         <label for="telefone">Telefone / WhatsApp</label>
@@ -49,12 +50,6 @@
 
         <label for="senha2">Confirmação de senha</label>
         <input id="senha2" type="password" autocomplete="new-password">
-
-        <label for="confirmar-por">Receber a confirmação por</label>
-        <select id="confirmar-por">
-          <option value="email">E-mail</option>
-          <option value="whatsapp">WhatsApp</option>
-        </select>
 
         <p id="cadastro-erro" class="erro" role="alert" hidden></p>
         <p id="cadastro-ok" class="aviso" role="status" hidden></p>
@@ -67,6 +62,7 @@
   <!-- ===== FIM: CADASTRO DO GESTOR ===== -->
 
   <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
   <script src="cadastro.js"></script>
   <!-- ===== FIM: SCRIPTS ===== -->
 
