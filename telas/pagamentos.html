@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/pagamentos.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Esqueleto da tela "Pagamentos".
+  ACESSO: todos os perfis; lançar: gestor, ajudante.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Pagamentos | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Pagamentos</h2>
+    <p class="descricao">Registre o que saiu do caixa.</p>
+
+    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <section class="janela" id="area-form">
+      <form id="form-lancamento" novalidate>
+        <label for="fornecedor">Fornecedor</label>
+        <input id="fornecedor" type="text" >
+        <label for="data">Data do pagamento</label>
+        <input id="data" type="date" >
+        <label for="valor">Valor pago</label>
+        <input id="valor" type="number" step="0.01" min="0">
+        <label for="categoria">Categoria</label>
+        <select id="categoria"><option value="Fornecedores">Fornecedores</option><option value="Aluguel">Aluguel</option><option value="Energia e água">Energia e água</option><option value="Internet e telefone">Internet e telefone</option><option value="Impostos">Impostos</option><option value="Salários">Salários</option><option value="Outros">Outros</option></select>
+        <label for="obs">Observação</label>
+        <textarea id="obs" rows="2"></textarea>
+
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+        <button type="submit" class="botao botao-principal">Salvar</button>
+      </form>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Lista</h2>
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Data</th><th>Fornecedor</th><th>Categoria</th><th>Valor</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia">Nenhum pagamento lançado ainda.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="pagamentos.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/pagamentos.html -->
