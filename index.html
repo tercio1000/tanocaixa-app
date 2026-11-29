@@ -4,7 +4,8 @@
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
   FUNÇÃO: Página de entrada do aplicativo: somente a tela de login.
           Depois de entrar, o usuário vai para telas/inicio.html.
-  OBS: Sem backend ainda; o login é apenas de demonstração.
+  LOGIN: por e-mail e senha (Supabase). Acesso por WhatsApp fica para
+         uma versão futura.
 ============================================================ -->
 <html lang="pt-BR">
 
@@ -28,13 +29,14 @@
       <p class="subtitulo">Seu caixa em dia, sem complicação.</p>
 
       <form id="form-login" novalidate>
-        <label for="login-usuario">E-mail ou WhatsApp</label>
-        <input id="login-usuario" type="text" autocomplete="username" placeholder="voce@empresa.com.br ou (15) 99999-9999">
+        <label for="login-usuario">E-mail</label>
+        <input id="login-usuario" type="email" inputmode="email" autocomplete="username" placeholder="voce@empresa.com.br">
 
         <label for="login-senha">Senha</label>
         <input id="login-senha" type="password" autocomplete="current-password" placeholder="Sua senha">
 
         <p id="login-erro" class="erro" role="alert" hidden></p>
+        <p id="login-ok" class="aviso" role="status" hidden></p>
 
         <button type="submit" class="botao botao-principal">Entrar</button>
         <button type="button" id="btn-esqueci" class="botao botao-link">Esqueci a senha</button>
@@ -50,5 +52,3 @@
   <!-- ===== FIM: SCRIPTS ===== -->
 
 </body>
-</html>
-<!-- FIM DO ARQUIVO: app/index.html -->
