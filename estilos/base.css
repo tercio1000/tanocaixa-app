@@ -196,4 +196,22 @@ td { padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--borda); }
 .botao-pequeno { padding: 0.35rem 0.8rem; font-size: 0.85rem; width: auto; margin-top: 0; }
 /* ===== FIM: TELAS PÚBLICAS E ALERTA ===== */
 
+/* ===== INÍCIO: LANÇAMENTOS (formulário, filtro, lista com ações) ===== */
+.titulo-form { margin: 0 0 0.2rem; font-size: 1rem; }
+.botao-cheio { width: 100%; margin-top: 0.6rem; }
+.filtro { max-width: 220px; margin-bottom: 0.4rem; }
+.filtro label { margin-top: 0; }
+.total { font-weight: 600; margin: 0.3rem 0 0.7rem; }
+th.direita, td.direita { text-align: right; white-space: nowrap; }
+.sub { color: var(--texto-suave); font-size: 0.8rem; margin-top: 0.1rem; }
+td.acoes { white-space: nowrap; text-align: right; }
+.botao-mini {
+  font: inherit; font-size: 0.8rem; cursor: pointer;
+  border: 1px solid var(--borda); background: var(--janela); color: var(--texto-suave);
+  border-radius: 8px; padding: 0.25rem 0.6rem; margin-left: 0.3rem;
+}
+.botao-mini:hover { border-color: var(--principal); color: var(--principal-escuro); }
+.botao-mini-perigo:hover { border-color: var(--erro); color: var(--erro); }
+/* ===== FIM: LANÇAMENTOS ===== */
+
 /* FIM DO ARQUIVO: app/estilos/base.css */
