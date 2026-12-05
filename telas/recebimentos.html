@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/recebimentos.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Tela de Recebimentos: lançar, listar, editar e excluir o que
+          entrou no caixa.
+  ACESSO: todos veem; Gestor e Ajudante lançam e editam; só o Gestor exclui.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Recebimentos | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Recebimentos</h2>
+    <p class="descricao">Registre o que entrou no caixa.</p>
+
+    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <section class="janela" id="area-form">
+      <h3 class="titulo-form" id="titulo-form">Novo recebimento</h3>
+      <form id="form-lancamento" novalidate>
+        <label for="cliente">Cliente</label>
+        <input id="cliente" type="text" maxlength="120">
+
+        <label for="data">Data do recebimento</label>
+        <input id="data" type="date">
+
+        <label for="valor">Valor recebido</label>
+        <input id="valor" type="number" step="0.01" min="0" inputmode="decimal">
+
+        <label for="forma">Forma de pagamento</label>
+        <select id="forma">
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Pix">Pix</option>
+          <option value="Cartão de débito">Cartão de débito</option>
+          <option value="Cartão de crédito">Cartão de crédito</option>
+          <option value="Boleto">Boleto</option>
+          <option value="Transferência">Transferência</option>
+        </select>
+
+        <label for="obs">Observação</label>
+        <textarea id="obs" rows="2" maxlength="500"></textarea>
+
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+
+        <button type="submit" class="botao botao-principal" id="btn-salvar">Salvar</button>
+        <button type="button" class="botao botao-suave botao-cheio" id="btn-cancelar" hidden>Cancelar edição</button>
+      </form>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Lançamentos</h2>
+    <div class="filtro">
+      <label for="mes">Mês</label>
+      <input id="mes" type="month">
+    </div>
+    <p class="total" id="total-mes"></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
+
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Data</th><th>Cliente</th><th>Forma</th><th class="direita">Valor</th><th id="th-acoes"></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia" hidden>Nenhum recebimento neste mês.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="recebimentos.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/recebimentos.html -->

@@ -1,0 +1,217 @@
+/* ============================================================
+   ARQUIVO: app/estilos/base.css
+   PROJETO: Tanocaixa App
+   FUNÇÃO: Estilo base: cores suaves, layout limpo e leve.
+============================================================ */
+
+/* ===== INÍCIO: CORES E VARIÁVEIS ===== */
+:root {
+  --fundo: #f6faf9;
+  --janela: #ffffff;
+  --borda: #e3eeeb;
+  --texto: #2f3e3b;
+  --texto-suave: #6b7f7b;
+  --principal: #7fc8b8;
+  --principal-escuro: #5fb3a1;
+  --verde: #e4f5ef;
+  --rosa: #fbe9ec;
+  --azul: #e6f0fb;
+  --amarelo: #fdf5dc;
+  --erro: #c0586a;
+  --raio: 14px;
+  --sombra: 0 2px 10px rgba(60, 100, 90, 0.07);
+}
+/* ===== FIM: CORES E VARIÁVEIS ===== */
+
+/* ===== INÍCIO: BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+h2 { font-size: 1.1rem; margin: 1.4rem 0 0.7rem; }
+[hidden] { display: none !important; }
+/* ===== FIM: BASE ===== */
+
+/* ===== INÍCIO: LOGO E TEXTOS ===== */
+.logo { margin: 0; font-size: 1.7rem; color: var(--principal-escuro); }
+.logo span { color: var(--texto); font-weight: 400; }
+.logo-pequeno { font-size: 1.2rem; }
+.subtitulo { color: var(--texto-suave); margin: 0.3rem 0 1.4rem; }
+.erro { color: var(--erro); font-size: 0.9rem; margin: 0.5rem 0; }
+/* ===== FIM: LOGO E TEXTOS ===== */
+
+/* ===== INÍCIO: JANELAS E LOGIN ===== */
+.janela {
+  background: var(--janela);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.2rem;
+}
+
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.janela-login { width: 100%; max-width: 380px; padding: 1.8rem; }
+
+label { display: block; font-size: 0.85rem; color: var(--texto-suave); margin: 0.9rem 0 0.3rem; }
+
+input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fbfdfc;
+  color: var(--texto);
+}
+input:focus { outline: 2px solid var(--principal); border-color: transparent; }
+/* ===== FIM: JANELAS E LOGIN ===== */
+
+/* ===== INÍCIO: BOTÕES ===== */
+.botao {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+.botao-principal { width: 100%; background: var(--principal); color: #fff; font-weight: 600; margin-top: 0.8rem; }
+.botao-principal:hover { background: var(--principal-escuro); }
+.botao-link { background: none; color: var(--texto-suave); text-decoration: underline; }
+.janela-login .botao-link { display: block; margin: 0.6rem auto 0; }
+/* ===== FIM: BOTÕES ===== */
+
+/* ===== INÍCIO: BARRA SUPERIOR E MENU ===== */
+.barra-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  background: var(--janela);
+  border-bottom: 1px solid var(--borda);
+}
+.usuario { display: flex; align-items: center; gap: 0.5rem; }
+.etiqueta { background: var(--verde); color: var(--principal-escuro); padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.8rem; }
+
+.menu {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 1rem;
+  background: var(--janela);
+  border-bottom: 1px solid var(--borda);
+}
+.menu a {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--texto-suave);
+  padding: 0.45rem 0.8rem;
+  border-radius: 99px;
+}
+.menu a.ativo { background: var(--verde); color: var(--principal-escuro); font-weight: 600; }
+/* ===== FIM: BARRA SUPERIOR E MENU ===== */
+
+/* ===== INÍCIO: CONTEÚDO, CARTÕES E ATALHOS ===== */
+.conteudo { max-width: 820px; margin: 0 auto; padding: 0.5rem 1rem 2rem; }
+
+.grade-cartoes, .grade-atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+}
+
+.cartao { border-radius: var(--raio); padding: 1rem; }
+.cartao h3 { margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--texto-suave); }
+.cartao .valor { margin: 0.3rem 0 0; font-size: 1.35rem; font-weight: 700; }
+.cartao-verde { background: var(--verde); }
+.cartao-rosa { background: var(--rosa); }
+.cartao-azul { background: var(--azul); }
+.cartao-amarelo { background: var(--amarelo); }
+
+.grade-atalhos a {
+  text-align: center;
+  text-decoration: none;
+  background: var(--janela);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 0.9rem;
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+.grade-atalhos a:hover { border-color: var(--principal); }
+/* ===== FIM: CONTEÚDO, CARTÕES E ATALHOS ===== */
+
+/* ===== INÍCIO: FORMULÁRIOS E LISTAS DAS TELAS ===== */
+.titulo-tela { margin-top: 1.2rem; }
+.descricao { color: var(--texto-suave); margin: 0 0 0.9rem; font-size: 0.92rem; }
+.aviso { background: var(--amarelo); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.9rem; margin: 0.8rem 0 0; }
+
+select, textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font: inherit;
+  background: #fbfdfc;
+  color: var(--texto);
+}
+select:focus, textarea:focus { outline: 2px solid var(--principal); border-color: transparent; }
+
+.janela-lista { padding: 0.5rem 1rem 1rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; color: var(--texto-suave); font-weight: 500; padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--borda); }
+td { padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--borda); }
+.vazio { color: var(--texto-suave); text-align: center; margin: 1rem 0 0.3rem; }
+/* ===== FIM: FORMULÁRIOS E LISTAS DAS TELAS ===== */
+
+/* ===== INÍCIO: TELAS PÚBLICAS E ALERTA ===== */
+.tela-topo { align-items: flex-start; }
+.janela-larga { max-width: 460px; }
+.link-voltar { display: block; text-align: center; margin-top: 0.8rem; color: var(--texto-suave); font-size: 0.9rem; }
+.botao-suave { background: var(--verde); color: var(--principal-escuro); font-weight: 600; }
+.botao-suave:hover { background: #d3eee5; }
+
+.alerta-fundo {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(47, 62, 59, 0.35);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.alerta-janela { max-width: 360px; width: 100%; text-align: center; }
+.alerta-janela h2 { margin-top: 0; }
+.alerta-acoes { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.alerta-acoes .botao { flex: 1; margin-top: 0; width: auto; }
+.botao-pequeno { padding: 0.35rem 0.8rem; font-size: 0.85rem; width: auto; margin-top: 0; }
+/* ===== FIM: TELAS PÚBLICAS E ALERTA ===== */
+
+/* ===== INÍCIO: LANÇAMENTOS (formulário, filtro, lista com ações) ===== */
+.titulo-form { margin: 0 0 0.2rem; font-size: 1rem; }
+.botao-cheio { width: 100%; margin-top: 0.6rem; }
+.filtro { max-width: 220px; margin-bottom: 0.4rem; }
+.filtro label { margin-top: 0; }
+.total { font-weight: 600; margin: 0.3rem 0 0.7rem; }
+th.direita, td.direita { text-align: right; white-space: nowrap; }
+.sub { color: var(--texto-suave); font-size: 0.8rem; margin-top: 0.1rem; }
+td.acoes { white-space: nowrap; text-align: right; }
+.botao-mini {
+  font: inherit; font-size: 0.8rem; cursor: pointer;
+  border: 1px solid var(--borda); background: var(--janela); color: var(--texto-suave);
+  border-radius: 8px; padding: 0.25rem 0.6rem; margin-left: 0.3rem;
+}
+.botao-mini:hover { border-color: var(--principal); color: var(--principal-escuro); }
+.botao-mini-perigo:hover { border-color: var(--erro); color: var(--erro); }
+/* ===== FIM: LANÇAMENTOS ===== */
+
+/* FIM DO ARQUIVO: app/estilos/base.css */

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/recuperar-senha.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Esqueleto da recuperação de senha. Tela pública (sem menu).
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Recuperar senha | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: RECUPERAR SENHA ===== -->
+  <main class="tela-login">
+    <section class="janela janela-login">
+      <h1 class="logo">Tanocaixa <span>App</span></h1>
+      <p class="subtitulo">Informe seu e-mail ou WhatsApp e enviaremos um link para criar uma nova senha.</p>
+
+      <form id="form-recuperar" novalidate>
+        <label for="contato">E-mail ou WhatsApp</label>
+        <input id="contato" type="text" autocomplete="username" placeholder="voce@empresa.com.br ou (15) 99999-9999">
+
+        <p id="recuperar-erro" class="erro" role="alert" hidden></p>
+        <p id="recuperar-ok" class="aviso" role="status" hidden></p>
+
+        <button type="submit" class="botao botao-principal">Enviar link</button>
+        <a class="link-voltar" href="../index.html">Voltar para o login</a>
+      </form>
+    </section>
+  </main>
+  <!-- ===== FIM: RECUPERAR SENHA ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="recuperar-senha.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/recuperar-senha.html -->

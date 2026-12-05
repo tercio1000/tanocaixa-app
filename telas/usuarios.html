@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/usuarios.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Esqueleto da tela "Usuários e convites".
+  ACESSO: somente Gestor.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Usuários e convites | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Usuários e convites</h2>
+    <p class="descricao">Convide pessoas. O acesso só é liberado depois que elas confirmarem por WhatsApp ou e-mail.</p>
+
+    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <section class="janela" id="area-form">
+      <form id="form-lancamento" novalidate>
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" >
+        <label for="contato">E-mail ou WhatsApp</label>
+        <input id="contato" type="text" >
+        <label for="perfil">Perfil</label>
+        <select id="perfil"><option value="Ajudante">Ajudante</option><option value="Colaborador 1">Colaborador 1</option><option value="Colaborador 2">Colaborador 2</option></select>
+
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+        <button type="submit" class="botao botao-principal">Enviar convite</button>
+      </form>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Lista</h2>
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Nome</th><th>Contato</th><th>Perfil</th><th>Situação</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia">Nenhum usuário convidado ainda.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="usuarios.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/usuarios.html -->
