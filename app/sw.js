@@ -1,0 +1,91 @@
+/* ============================================================
+   ARQUIVO: app/sw.js
+   PROJETO: Tanocaixa App
+   FUNÇÃO: Service worker do PWA. Guarda as páginas e os estilos para
+           o app abrir rápido e mostrar as telas mesmo sem internet.
+   REGRAS: - só guarda arquivos do próprio app (mesmo domínio);
+           - NUNCA guarda dados financeiros: pedidos à API (/api/) e
+             qualquer pedido que não seja GET passam direto pela rede.
+   VERSÃO: mude o número em VERSAO_CACHE a cada publicação, para
+           os usuários receberem os arquivos novos.
+============================================================ */
+
+/* ===== INÍCIO: CONFIGURAÇÃO ===== */
+const VERSAO_CACHE = "tanocaixa-v5";
+
+const ARQUIVOS = [
+  "index.html",
+  "principal.js",
+  "manifest.webmanifest",
+  "estilos/base.css",
+  "componentes/comum.js",
+  "componentes/alerta.js",
+  "componentes/pwa.js",
+  "componentes/config.js",
+  "componentes/vendor/supabase.js",
+  "icones/icone-192.png",
+  "icones/icone-512.png",
+  "telas/inicio.html", "telas/inicio.js",
+  "telas/recebimentos.html", "telas/recebimentos.js",
+  "telas/pagamentos.html", "telas/pagamentos.js",
+  "telas/contas-fixas.html", "telas/contas-fixas.js",
+  "telas/contas-parceladas.html", "telas/contas-parceladas.js",
+  "telas/notas-fiscais.html", "telas/notas-fiscais.js",
+  "telas/agenda.html", "telas/agenda.js",
+  "telas/historico.html", "telas/historico.js",
+  "telas/relatorios.html", "telas/relatorios.js",
+  "telas/usuarios.html", "telas/usuarios.js",
+  "telas/cadastro.html", "telas/cadastro.js",
+  "telas/recuperar-senha.html", "telas/recuperar-senha.js",
+  "telas/redefinir-senha.html", "telas/redefinir-senha.js",
+  "telas/confirmar-convite.html", "telas/confirmar-convite.js"
+];
+/* ===== FIM: CONFIGURAÇÃO ===== */
+
+/* ===== INÍCIO: INSTALAÇÃO ===== */
+/* Guarda cada arquivo separadamente: se um faltar, os outros continuam. */
+self.addEventListener("install", (evento) => {
+  evento.waitUntil(
+    caches.open(VERSAO_CACHE).then((cache) =>
+      Promise.all(ARQUIVOS.map((arq) => cache.add(arq).catch(() => null)))
+    ).then(() => self.skipWaiting())
+  );
+});
+/* ===== FIM: INSTALAÇÃO ===== */
+
+/* ===== INÍCIO: ATIVAÇÃO ===== */
+/* Apaga caches de versões antigas. */
+self.addEventListener("activate", (evento) => {
+  evento.waitUntil(
+    caches.keys()
+      .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO_CACHE).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim())
+  );
+});
+/* ===== FIM: ATIVAÇÃO ===== */
+
+/* ===== INÍCIO: RESPOSTA AOS PEDIDOS ===== */
+/* Primeiro tenta a internet (arquivos sempre atualizados); sem internet, usa o guardado. */
+self.addEventListener("fetch", (evento) => {
+  const pedido = evento.request;
+  const url = new URL(pedido.url);
+
+  if (pedido.method !== "GET") return;                 /* envios (salvar, editar) nunca são guardados */
+  if (url.origin !== self.location.origin) return;     /* só arquivos do próprio app */
+  if (url.pathname.includes("/api/")) return;          /* dados financeiros nunca são guardados */
+
+  evento.respondWith(
+    fetch(pedido)
+      .then((resposta) => {
+        if (resposta && resposta.ok) {
+          const copia = resposta.clone();
+          caches.open(VERSAO_CACHE).then((cache) => cache.put(pedido, copia));
+        }
+        return resposta;
+      })
+      .catch(() => caches.match(pedido, { ignoreSearch: true }))
+  );
+});
+/* ===== FIM: RESPOSTA AOS PEDIDOS ===== */
+
+/* FIM DO ARQUIVO: app/sw.js */

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/redefinir-senha.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Tela aberta pelo link do e-mail de recuperação: a pessoa
+          cria a nova senha.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Nova senha | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: NOVA SENHA ===== -->
+  <main class="tela-login">
+    <section class="janela janela-login">
+      <h1 class="logo">Tanocaixa <span>App</span></h1>
+      <p class="subtitulo">Crie sua nova senha.</p>
+
+      <p id="redef-aguarde" class="aviso" role="status">Verificando o link...</p>
+
+      <form id="form-redefinir" novalidate hidden>
+        <label for="nova-senha">Nova senha</label>
+        <input id="nova-senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+
+        <label for="nova-senha2">Repita a nova senha</label>
+        <input id="nova-senha2" type="password" autocomplete="new-password">
+
+        <p id="redef-erro" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-principal" id="btn-redefinir">Salvar nova senha</button>
+      </form>
+
+      <p id="redef-ok" class="aviso" role="status" hidden>Senha alterada com sucesso.</p>
+      <p id="redef-invalido" class="erro" role="alert" hidden>Link inválido ou expirado. Peça um novo link.</p>
+      <a class="link-voltar" id="link-final" href="../index.html">Voltar para o login</a>
+    </section>
+  </main>
+  <!-- ===== FIM: NOVA SENHA ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="redefinir-senha.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/redefinir-senha.html -->

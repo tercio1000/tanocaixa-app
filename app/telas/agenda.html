@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/agenda.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Esqueleto da tela "Agenda de vencimentos".
+  ACESSO: todos os perfis.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Agenda de vencimentos | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Agenda de vencimentos</h2>
+    <p class="descricao">Contas e parcelas a vencer, organizadas por data.</p>
+
+    <!-- ===== INÍCIO: TESTE DO ALERTA (remover quando os alertas reais existirem) ===== -->
+    <button type="button" id="btn-testar-alerta" class="botao botao-suave">Testar alerta com som e soneca</button>
+    <!-- ===== FIM: TESTE DO ALERTA ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Lista</h2>
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th>Valor</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia">Nenhum vencimento por perto.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="../componentes/alerta.js"></script>
+  <script src="agenda.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/agenda.html -->

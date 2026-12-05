@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/contas-fixas.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Esqueleto da tela "Contas fixas".
+  ACESSO: todos os perfis; lançar: gestor.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Contas fixas | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Contas fixas</h2>
+    <p class="descricao">Contas que se repetem, como aluguel e internet.</p>
+
+    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <section class="janela" id="area-form">
+      <form id="form-lancamento" novalidate>
+        <label for="nome">Nome da conta</label>
+        <input id="nome" type="text" >
+        <label for="valor">Valor</label>
+        <input id="valor" type="number" step="0.01" min="0">
+        <label for="vencimento">Data de vencimento</label>
+        <input id="vencimento" type="date" >
+        <label for="recorrencia">Recorrência</label>
+        <select id="recorrencia"><option value="Mensal">Mensal</option><option value="Bimestral">Bimestral</option><option value="Trimestral">Trimestral</option><option value="Semestral">Semestral</option><option value="Anual">Anual</option></select>
+        <label for="obs">Observação</label>
+        <textarea id="obs" rows="2"></textarea>
+
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+        <button type="submit" class="botao botao-principal">Salvar</button>
+      </form>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Lista</h2>
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Vencimento</th><th>Conta</th><th>Recorrência</th><th>Valor</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia">Nenhuma conta fixa cadastrada ainda.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="contas-fixas.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/contas-fixas.html -->
