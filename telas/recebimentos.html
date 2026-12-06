@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- ============================================================
-  ARQUIVO: app/telas/pagamentos.html
+  ARQUIVO: app/telas/recebimentos.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Tela de Pagamentos: lançar, listar, editar e excluir o que
-          saiu do caixa.
+  FUNÇÃO: Tela de Recebimentos: lançar, listar, editar e excluir o que
+          entrou no caixa.
   ACESSO: todos veem; Gestor e Ajudante lançam e editam; só o Gestor exclui.
 ============================================================ -->
 <html lang="pt-BR">
@@ -13,7 +13,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7fc8b8">
-  <title>Pagamentos | Tanocaixa App</title>
+  <title>Recebimentos | Tanocaixa App</title>
   <link rel="stylesheet" href="../estilos/base.css">
 </head>
 <!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
@@ -27,31 +27,30 @@
 
   <!-- ===== INÍCIO: CONTEÚDO ===== -->
   <main class="conteudo">
-    <h2 class="titulo-tela">Pagamentos</h2>
-    <p class="descricao">Registre o que saiu do caixa.</p>
+    <h2 class="titulo-tela">Recebimentos</h2>
+    <p class="descricao">Registre o que entrou no caixa.</p>
 
     <!-- ===== INÍCIO: FORMULÁRIO ===== -->
     <section class="janela" id="area-form">
-      <h3 class="titulo-form" id="titulo-form">Novo pagamento</h3>
+      <h3 class="titulo-form" id="titulo-form">Novo recebimento</h3>
       <form id="form-lancamento" novalidate>
-        <label for="fornecedor">Fornecedor</label>
-        <input id="fornecedor" type="text" maxlength="120">
+        <label for="cliente">Cliente</label>
+        <input id="cliente" type="text" maxlength="120">
 
-        <label for="data">Data do pagamento</label>
+        <label for="data">Data do recebimento</label>
         <input id="data" type="date">
 
-        <label for="valor">Valor pago</label>
+        <label for="valor">Valor recebido</label>
         <input id="valor" type="number" step="0.01" min="0" inputmode="decimal">
 
-        <label for="categoria">Categoria</label>
-        <select id="categoria">
-          <option value="Fornecedores">Fornecedores</option>
-          <option value="Aluguel">Aluguel</option>
-          <option value="Energia e água">Energia e água</option>
-          <option value="Internet e telefone">Internet e telefone</option>
-          <option value="Impostos">Impostos</option>
-          <option value="Salários">Salários</option>
-          <option value="Outros">Outros</option>
+        <label for="forma">Forma de pagamento</label>
+        <select id="forma">
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Pix">Pix</option>
+          <option value="Cartão de débito">Cartão de débito</option>
+          <option value="Cartão de crédito">Cartão de crédito</option>
+          <option value="Boleto">Boleto</option>
+          <option value="Transferência">Transferência</option>
         </select>
 
         <label for="obs">Observação</label>
@@ -77,10 +76,10 @@
 
     <section class="janela janela-lista">
       <table>
-        <thead><tr><th>Data</th><th>Fornecedor</th><th>Categoria</th><th class="direita">Valor</th><th id="th-acoes"></th></tr></thead>
+        <thead><tr><th>Data</th><th>Cliente</th><th>Forma</th><th class="direita">Valor</th><th id="th-acoes"></th></tr></thead>
         <tbody id="lista"></tbody>
       </table>
-      <p class="vazio" id="lista-vazia" hidden>Nenhum pagamento neste mês.</p>
+      <p class="vazio" id="lista-vazia" hidden>Nenhum recebimento neste mês.</p>
     </section>
     <!-- ===== FIM: LISTA ===== -->
 
@@ -89,9 +88,9 @@
 
   <!-- ===== INÍCIO: SCRIPTS ===== -->
   <script src="../componentes/comum.js"></script>
-  <script src="pagamentos.js"></script>
+  <script src="recebimentos.js"></script>
   <!-- ===== FIM: SCRIPTS ===== -->
 
 </body>
 </html>
-<!-- FIM DO ARQUIVO: app/telas/pagamentos.html -->
+<!-- FIM DO ARQUIVO: app/telas/recebimentos.html -->
