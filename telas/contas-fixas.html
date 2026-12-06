@@ -2,8 +2,9 @@
 <!-- ============================================================
   ARQUIVO: app/telas/contas-fixas.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da tela "Contas fixas".
-  ACESSO: todos os perfis; lançar: gestor.
+  FUNÇÃO: Tela de Contas fixas: cadastrar, listar, editar, ativar/desativar
+          e excluir contas que se repetem (aluguel, internet...).
+  ACESSO: todos veem; só o Gestor cadastra, edita e exclui.
 ============================================================ -->
 <html lang="pt-BR">
 
@@ -31,32 +32,55 @@
 
     <!-- ===== INÍCIO: FORMULÁRIO ===== -->
     <section class="janela" id="area-form">
+      <h3 class="titulo-form" id="titulo-form">Nova conta fixa</h3>
       <form id="form-lancamento" novalidate>
         <label for="nome">Nome da conta</label>
-        <input id="nome" type="text" >
-        <label for="valor">Valor</label>
-        <input id="valor" type="number" step="0.01" min="0">
-        <label for="vencimento">Data de vencimento</label>
-        <input id="vencimento" type="date" >
-        <label for="recorrencia">Recorrência</label>
-        <select id="recorrencia"><option value="Mensal">Mensal</option><option value="Bimestral">Bimestral</option><option value="Trimestral">Trimestral</option><option value="Semestral">Semestral</option><option value="Anual">Anual</option></select>
-        <label for="obs">Observação</label>
-        <textarea id="obs" rows="2"></textarea>
+        <input id="nome" type="text" maxlength="120">
 
+        <label for="valor">Valor</label>
+        <input id="valor" type="number" step="0.01" min="0" inputmode="decimal">
+
+        <label for="vencimento">Primeiro vencimento</label>
+        <input id="vencimento" type="date">
+
+        <label for="recorrencia">Recorrência</label>
+        <select id="recorrencia">
+          <option value="Mensal">Mensal</option>
+          <option value="Bimestral">Bimestral</option>
+          <option value="Trimestral">Trimestral</option>
+          <option value="Semestral">Semestral</option>
+          <option value="Anual">Anual</option>
+        </select>
+
+        <label for="situacao">Situação</label>
+        <select id="situacao">
+          <option value="ativa">Ativa (aparece na agenda)</option>
+          <option value="inativa">Inativa (não aparece na agenda)</option>
+        </select>
+
+        <label for="obs">Observação</label>
+        <textarea id="obs" rows="2" maxlength="500"></textarea>
+
+        <p id="erro-form" class="erro" role="alert" hidden></p>
         <p id="mensagem" class="aviso" role="status" hidden></p>
-        <button type="submit" class="botao botao-principal">Salvar</button>
+
+        <button type="submit" class="botao botao-principal" id="btn-salvar">Salvar</button>
+        <button type="button" class="botao botao-suave botao-cheio" id="btn-cancelar" hidden>Cancelar edição</button>
       </form>
     </section>
     <!-- ===== FIM: FORMULÁRIO ===== -->
 
     <!-- ===== INÍCIO: LISTA ===== -->
-    <h2>Lista</h2>
+    <h2>Contas cadastradas</h2>
+    <p class="total" id="total-mes"></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
+
     <section class="janela janela-lista">
       <table>
-        <thead><tr><th>Vencimento</th><th>Conta</th><th>Recorrência</th><th>Valor</th></tr></thead>
+        <thead><tr><th>Próximo vencimento</th><th>Conta</th><th>Recorrência</th><th class="direita">Valor</th><th id="th-acoes"></th></tr></thead>
         <tbody id="lista"></tbody>
       </table>
-      <p class="vazio" id="lista-vazia">Nenhuma conta fixa cadastrada ainda.</p>
+      <p class="vazio" id="lista-vazia" hidden>Nenhuma conta fixa cadastrada ainda.</p>
     </section>
     <!-- ===== FIM: LISTA ===== -->
 
