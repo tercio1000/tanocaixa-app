@@ -11,7 +11,7 @@
 ============================================================ */
 
 /* ===== INÍCIO: CONFIGURAÇÃO ===== */
-const VERSAO_CACHE = "tanocaixa-v3";
+const VERSAO_CACHE = "tanocaixa-v5";
 
 const ARQUIVOS = [
   "index.html",
@@ -37,6 +37,7 @@ const ARQUIVOS = [
   "telas/usuarios.html", "telas/usuarios.js",
   "telas/cadastro.html", "telas/cadastro.js",
   "telas/recuperar-senha.html", "telas/recuperar-senha.js",
+  "telas/redefinir-senha.html", "telas/redefinir-senha.js",
   "telas/confirmar-convite.html", "telas/confirmar-convite.js"
 ];
 /* ===== FIM: CONFIGURAÇÃO ===== */

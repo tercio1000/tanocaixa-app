@@ -22,16 +22,16 @@
   <main class="tela-login">
     <section class="janela janela-login">
       <h1 class="logo">Tanocaixa <span>App</span></h1>
-      <p class="subtitulo">Informe seu e-mail ou WhatsApp e enviaremos um link para criar uma nova senha.</p>
+      <p class="subtitulo">Informe seu e-mail e enviaremos um link para criar uma nova senha.</p>
 
       <form id="form-recuperar" novalidate>
-        <label for="contato">E-mail ou WhatsApp</label>
-        <input id="contato" type="text" autocomplete="username" placeholder="voce@empresa.com.br ou (15) 99999-9999">
+        <label for="contato">E-mail</label>
+        <input id="contato" type="email" inputmode="email" autocomplete="username" placeholder="voce@empresa.com.br">
 
         <p id="recuperar-erro" class="erro" role="alert" hidden></p>
         <p id="recuperar-ok" class="aviso" role="status" hidden></p>
 
-        <button type="submit" class="botao botao-principal">Enviar link</button>
+        <button type="submit" class="botao botao-principal" id="btn-enviar">Enviar link</button>
         <a class="link-voltar" href="../index.html">Voltar para o login</a>
       </form>
     </section>
@@ -39,6 +39,7 @@
   <!-- ===== FIM: RECUPERAR SENHA ===== -->
 
   <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
   <script src="recuperar-senha.js"></script>
   <!-- ===== FIM: SCRIPTS ===== -->
 

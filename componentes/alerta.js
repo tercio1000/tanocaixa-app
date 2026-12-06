@@ -99,4 +99,3 @@ function mostrarAlerta(dados) {
 /* ===== FIM: JANELA ===== */
 
 /* FIM DO ARQUIVO: app/componentes/alerta.js */
-
