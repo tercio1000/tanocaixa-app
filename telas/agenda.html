@@ -2,8 +2,9 @@
 <!-- ============================================================
   ARQUIVO: app/telas/agenda.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da tela "Agenda de vencimentos".
-  ACESSO: todos os perfis.
+  FUNÇÃO: Agenda de vencimentos: junta as contas fixas e as parcelas a pagar,
+          organizadas por data, com as parcelas atrasadas em destaque.
+  ACESSO: todos veem; Gestor e Ajudante marcam parcelas como pagas.
 ============================================================ -->
 <html lang="pt-BR">
 
@@ -29,30 +30,29 @@
     <h2 class="titulo-tela">Agenda de vencimentos</h2>
     <p class="descricao">Contas e parcelas a vencer, organizadas por data.</p>
 
-    <!-- ===== INÍCIO: TESTE DO ALERTA (remover quando os alertas reais existirem) ===== -->
-    <button type="button" id="btn-testar-alerta" class="botao botao-suave">Testar alerta com som e soneca</button>
-    <!-- ===== FIM: TESTE DO ALERTA ===== -->
-
-    <!-- ===== INÍCIO: LISTA ===== -->
-    <h2>Lista</h2>
-    <section class="janela janela-lista">
-      <table>
-        <thead><tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th>Valor</th></tr></thead>
-        <tbody id="lista"></tbody>
-      </table>
-      <p class="vazio" id="lista-vazia">Nenhum vencimento por perto.</p>
+    <!-- ===== INÍCIO: ATRASADAS ===== -->
+    <section id="area-atrasadas" hidden>
+      <h2>Parcelas atrasadas</h2>
+      <section class="janela janela-lista">
+        <table>
+          <thead><tr><th>Venceu em</th><th>Descrição</th><th class="direita">Valor</th><th id="th-acoes-atrasadas"></th></tr></thead>
+          <tbody id="lista-atrasadas"></tbody>
+        </table>
+      </section>
     </section>
-    <!-- ===== FIM: LISTA ===== -->
+    <!-- ===== FIM: ATRASADAS ===== -->
 
-  </main>
-  <!-- ===== FIM: CONTEÚDO ===== -->
-
-  <!-- ===== INÍCIO: SCRIPTS ===== -->
-  <script src="../componentes/comum.js"></script>
-  <script src="../componentes/alerta.js"></script>
-  <script src="agenda.js"></script>
-  <!-- ===== FIM: SCRIPTS ===== -->
-
-</body>
-</html>
-<!-- FIM DO ARQUIVO: app/telas/agenda.html -->
+    <!-- ===== INÍCIO: PRÓXIMOS VENCIMENTOS ===== -->
+    <h2>Próximos vencimentos</h2>
+    <div class="filtro">
+      <label for="periodo">Período</label>
+      <select id="periodo">
+        <option value="7">Próximos 7 dias</option>
+        <option value="15">Próximos 15 dias</option>
+        <option value="30" selected>Próximos 30 dias</option>
+        <option value="60">Próximos 60 dias</option>
+        <option value="90">Próximos 90 dias</option>
+      </select>
+    </div>
+    <p class="total" id="total-periodo"></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
