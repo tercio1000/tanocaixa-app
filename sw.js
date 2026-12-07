@@ -11,7 +11,7 @@
 ============================================================ */
 
 /* ===== INÍCIO: CONFIGURAÇÃO ===== */
-const VERSAO_CACHE = "tanocaixa-v7";
+const VERSAO_CACHE = "tanocaixa-v8";
 
 const ARQUIVOS = [
   "index.html",

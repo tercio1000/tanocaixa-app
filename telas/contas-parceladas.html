@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/contas-parceladas.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Tela de Contas parceladas: cadastrar a compra (o banco cria as
+          parcelas), acompanhar o que falta pagar e marcar parcelas como pagas.
+  ACESSO: todos veem; Gestor cadastra, edita e exclui a compra; Gestor e
+          Ajudante marcam parcelas como pagas.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Contas parceladas | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Contas parceladas</h2>
+    <p class="descricao">Compras divididas em parcelas.</p>
+
+    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <section class="janela" id="area-form">
+      <h3 class="titulo-form" id="titulo-form">Nova compra parcelada</h3>
+      <form id="form-lancamento" novalidate>
+        <label for="nome">Nome da compra</label>
+        <input id="nome" type="text" maxlength="120">
+
+        <label for="total">Valor total</label>
+        <input id="total" type="number" step="0.01" min="0" inputmode="decimal">
+
+        <label for="parcelas">Número de parcelas</label>
+        <input id="parcelas" type="number" min="1" max="120" step="1" inputmode="numeric">
+
+        <label for="valorparcela">Valor da parcela</label>
+        <input id="valorparcela" type="number" step="0.01" min="0" inputmode="decimal">
+        <p class="sub" id="dica-parcela"></p>
+
+        <label for="vencimento">Vencimento da primeira parcela</label>
+        <input id="vencimento" type="date">
+
+        <label for="obs">Observação</label>
+        <textarea id="obs" rows="2" maxlength="500"></textarea>
+
+        <p id="aviso-edicao" class="aviso" hidden>Na edição só o nome e a observação mudam. Para alterar valores ou parcelas, exclua a compra e cadastre de novo.</p>
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+
+        <button type="submit" class="botao botao-principal" id="btn-salvar">Salvar</button>
+        <button type="button" class="botao botao-suave botao-cheio" id="btn-cancelar" hidden>Cancelar edição</button>
+      </form>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: LISTA ===== -->
+    <h2>Compras parceladas</h2>
+    <p class="total" id="total-mes"></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
+
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Compra</th><th>Parcelas</th><th class="direita">Falta pagar</th><th id="th-acoes"></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia" hidden>Nenhuma compra parcelada cadastrada ainda.</p>
+    </section>
+    <!-- ===== FIM: LISTA ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="contas-parceladas.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/contas-parceladas.html -->
