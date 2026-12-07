@@ -56,3 +56,26 @@
     </div>
     <p class="total" id="total-periodo"></p>
     <p id="erro-lista" class="erro" role="alert" hidden></p>
+    <p id="mensagem" class="aviso" role="status" hidden></p>
+
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th class="direita">Valor</th><th id="th-acoes"></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p class="vazio" id="lista-vazia" hidden>Nenhum vencimento neste período.</p>
+    </section>
+    <!-- ===== FIM: PRÓXIMOS VENCIMENTOS ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="../componentes/alerta.js"></script>
+  <script src="agenda.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/agenda.html -->
