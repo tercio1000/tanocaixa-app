@@ -2,7 +2,8 @@
 <!-- ============================================================
   ARQUIVO: app/telas/historico.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da tela "Histórico de ações".
+  FUNÇÃO: Histórico de ações: quem fez o quê e quando, com os valores antigos
+          e novos, filtrado por mês e tipo.
   ACESSO: somente Gestor.
 ============================================================ -->
 <html lang="pt-BR">
@@ -29,15 +30,38 @@
     <h2 class="titulo-tela">Histórico de ações</h2>
     <p class="descricao">Tudo o que os usuários fizeram. Somente o Gestor vê.</p>
 
+    <!-- ===== INÍCIO: FILTROS ===== -->
+    <section class="janela">
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+        <div style="flex:1;min-width:150px;">
+          <label for="mes" style="margin-top:0;">Mês</label>
+          <input id="mes" type="month">
+        </div>
+        <div style="flex:1;min-width:150px;">
+          <label for="tipo" style="margin-top:0;">Tipo</label>
+          <select id="tipo">
+            <option value="">Todos</option>
+            <option value="entrada">Entradas (recebimentos)</option>
+            <option value="saida">Saídas (pagamentos)</option>
+            <option value="outro">Outros (contas, notas, parcelas)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: FILTROS ===== -->
+
+    <p class="total" id="total-lista"></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
+
     <!-- ===== INÍCIO: LISTA ===== -->
-    <h2>Lista</h2>
     <section class="janela janela-lista">
       <table>
-        <thead><tr><th>Data e hora</th><th>Usuário</th><th>Ação</th><th>Valor antigo</th><th>Valor novo</th></tr></thead>
+        <thead><tr><th>Data e hora</th><th>Usuário</th><th>Ação</th><th>Detalhes</th></tr></thead>
         <tbody id="lista"></tbody>
       </table>
-      <p class="vazio" id="lista-vazia">Nenhuma ação registrada ainda.</p>
+      <p class="vazio" id="lista-vazia" hidden>Nenhuma ação registrada neste período.</p>
     </section>
+    <button type="button" class="botao botao-suave botao-cheio" id="btn-mais" hidden>Mostrar mais</button>
     <!-- ===== FIM: LISTA ===== -->
 
   </main>
