@@ -2,9 +2,10 @@
 <!-- ============================================================
   ARQUIVO: app/telas/confirmar-convite.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da confirmação de convite. Tela pública (sem menu).
-  REGRA: o acesso só é liberado depois da confirmação da resposta.
-  OBS: o convite chega por WhatsApp ou e-mail, enviado pelo gestor.
+  FUNÇÃO: Tela pública para a pessoa convidada criar o acesso: informa o
+          mesmo e-mail do convite e cria a senha. O acesso só vale depois
+          de confirmar o e-mail.
+  OBS: o link vem do Gestor (tela Usuários) com o e-mail já preenchido.
 ============================================================ -->
 <html lang="pt-BR">
 
@@ -13,22 +14,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7fc8b8">
-  <title>Confirmar convite | Tanocaixa App</title>
+  <title>Aceitar convite | Tanocaixa App</title>
   <link rel="stylesheet" href="../estilos/base.css">
 </head>
 <!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
 
 <body>
 
-  <!-- ===== INÍCIO: CONFIRMAR CONVITE ===== -->
+  <!-- ===== INÍCIO: ACEITAR CONVITE ===== -->
   <main class="tela-login">
     <section class="janela janela-login">
       <h1 class="logo">Tanocaixa <span>App</span></h1>
-      <p class="subtitulo" id="texto-convite">Você foi convidado para acessar o caixa de uma empresa.</p>
+      <p class="subtitulo">Você foi convidado para acessar o caixa de uma empresa. Crie sua senha para entrar.</p>
 
       <form id="form-convite" novalidate>
-        <label for="codigo">Código de confirmação</label>
-        <input id="codigo" type="text" inputmode="numeric" maxlength="6" placeholder="6 números recebidos">
+        <label for="email">E-mail do convite</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="o mesmo e-mail que recebeu o convite">
 
         <label for="senha">Crie sua senha</label>
         <input id="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
@@ -39,17 +40,16 @@
         <p id="convite-erro" class="erro" role="alert" hidden></p>
         <p id="convite-ok" class="aviso" role="status" hidden></p>
 
-        <button type="submit" class="botao botao-principal">Confirmar e liberar acesso</button>
-        <a class="link-voltar" href="../index.html">Ir para o login</a>
+        <button type="submit" class="botao botao-principal" id="btn-convite">Criar meu acesso</button>
+        <a class="link-voltar" href="../index.html">Já tenho acesso. Entrar</a>
       </form>
     </section>
   </main>
-  <!-- ===== FIM: CONFIRMAR CONVITE ===== -->
+  <!-- ===== FIM: ACEITAR CONVITE ===== -->
 
   <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
   <script src="confirmar-convite.js"></script>
   <!-- ===== FIM: SCRIPTS ===== -->
 
 </body>
-</html>
-<!-- FIM DO ARQUIVO: app/telas/confirmar-convite.html -->

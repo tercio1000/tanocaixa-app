@@ -2,7 +2,8 @@
 <!-- ============================================================
   ARQUIVO: app/telas/usuarios.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da tela "Usuários e convites".
+  FUNÇÃO: Tela de Usuários e convites: o Gestor convida pessoas por e-mail,
+          acompanha os convites e gerencia o perfil e o acesso de cada usuário.
   ACESSO: somente Gestor.
 ============================================================ -->
 <html lang="pt-BR">
@@ -27,34 +28,64 @@
   <!-- ===== INÍCIO: CONTEÚDO ===== -->
   <main class="conteudo">
     <h2 class="titulo-tela">Usuários e convites</h2>
-    <p class="descricao">Convide pessoas. O acesso só é liberado depois que elas confirmarem por WhatsApp ou e-mail.</p>
+    <p class="descricao">Convide pessoas pelo e-mail. O acesso só é liberado depois que elas criarem a senha e confirmarem o e-mail.</p>
 
-    <!-- ===== INÍCIO: FORMULÁRIO ===== -->
+    <!-- ===== INÍCIO: FORMULÁRIO DE CONVITE ===== -->
     <section class="janela" id="area-form">
+      <h3 class="titulo-form">Novo convite</h3>
       <form id="form-lancamento" novalidate>
         <label for="nome">Nome</label>
-        <input id="nome" type="text" >
-        <label for="contato">E-mail ou WhatsApp</label>
-        <input id="contato" type="text" >
-        <label for="perfil">Perfil</label>
-        <select id="perfil"><option value="Ajudante">Ajudante</option><option value="Colaborador 1">Colaborador 1</option><option value="Colaborador 2">Colaborador 2</option></select>
+        <input id="nome" type="text" maxlength="120">
 
-        <p id="mensagem" class="aviso" role="status" hidden></p>
-        <button type="submit" class="botao botao-principal">Enviar convite</button>
+        <label for="email">E-mail da pessoa</label>
+        <input id="email" type="email" inputmode="email" autocomplete="off" placeholder="pessoa@exemplo.com">
+
+        <label for="telefone">Telefone / WhatsApp (opcional)</label>
+        <input id="telefone" type="tel" placeholder="(15) 99999-9999">
+
+        <label for="papel">Perfil</label>
+        <select id="papel">
+          <option value="ajudante">Ajudante (lança recebimentos e pagamentos)</option>
+          <option value="colaborador1">Colaborador 1 (só visualiza)</option>
+          <option value="colaborador2">Colaborador 2 (só visualiza)</option>
+        </select>
+
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-principal" id="btn-salvar">Criar convite</button>
       </form>
-    </section>
-    <!-- ===== FIM: FORMULÁRIO ===== -->
 
-    <!-- ===== INÍCIO: LISTA ===== -->
-    <h2>Lista</h2>
+      <div id="area-link" hidden>
+        <p class="aviso" id="texto-link"></p>
+        <button type="button" class="botao botao-suave botao-cheio" id="btn-copiar">Copiar mensagem</button>
+        <a class="botao botao-suave botao-cheio" id="btn-whatsapp" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">Enviar pelo WhatsApp</a>
+      </div>
+    </section>
+    <!-- ===== FIM: FORMULÁRIO DE CONVITE ===== -->
+
+    <p id="mensagem" class="aviso" role="status" hidden></p>
+    <p id="erro-lista" class="erro" role="alert" hidden></p>
+
+    <!-- ===== INÍCIO: USUÁRIOS ===== -->
+    <h2>Usuários da empresa</h2>
     <section class="janela janela-lista">
       <table>
-        <thead><tr><th>Nome</th><th>Contato</th><th>Perfil</th><th>Situação</th></tr></thead>
-        <tbody id="lista"></tbody>
+        <thead><tr><th>Nome</th><th>Perfil</th><th>Acesso</th><th></th></tr></thead>
+        <tbody id="lista-usuarios"></tbody>
       </table>
-      <p class="vazio" id="lista-vazia">Nenhum usuário convidado ainda.</p>
+      <p class="vazio" id="usuarios-vazio" hidden>Nenhum usuário encontrado.</p>
     </section>
-    <!-- ===== FIM: LISTA ===== -->
+    <!-- ===== FIM: USUÁRIOS ===== -->
+
+    <!-- ===== INÍCIO: CONVITES ===== -->
+    <h2>Convites</h2>
+    <section class="janela janela-lista">
+      <table>
+        <thead><tr><th>Convidado</th><th>Perfil</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="lista-convites"></tbody>
+      </table>
+      <p class="vazio" id="convites-vazio" hidden>Nenhum convite enviado ainda.</p>
+    </section>
+    <!-- ===== FIM: CONVITES ===== -->
 
   </main>
   <!-- ===== FIM: CONTEÚDO ===== -->
