@@ -2,7 +2,8 @@
 <!-- ============================================================
   ARQUIVO: app/telas/relatorios.html
   PROJETO: Tanocaixa App (tanocaixaapp.com.br)
-  FUNÇÃO: Esqueleto da tela "Relatório em PDF".
+  FUNÇÃO: Relatório mensal para o contador: resumo, recebimentos, pagamentos,
+          notas fiscais e histórico resumido. Imprime ou salva como PDF.
   ACESSO: somente Gestor.
 ============================================================ -->
 <html lang="pt-BR">
@@ -14,6 +15,35 @@
   <meta name="theme-color" content="#7fc8b8">
   <title>Relatório em PDF | Tanocaixa App</title>
   <link rel="stylesheet" href="../estilos/base.css">
+  <style>
+    /* ===== INÍCIO: ESTILO DO RELATÓRIO (tela e impressão) ===== */
+    .folha { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.2rem; margin-top: 1rem; }
+    .folha h1 { font-size: 1.2rem; margin: 0; }
+    .folha h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+    .folha .cabecalho-folha { border-bottom: 2px solid var(--principal); padding-bottom: 0.6rem; margin-bottom: 0.8rem; }
+    .folha .grade-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; }
+    .folha .caixa-resumo { background: var(--verde); border-radius: 10px; padding: 0.6rem 0.8rem; }
+    .folha .caixa-resumo span { display: block; font-size: 0.8rem; color: var(--texto-suave); }
+    .folha .caixa-resumo strong { font-size: 1.15rem; }
+    .folha .tabela-rolavel { overflow-x: auto; }
+    .folha tfoot td { font-weight: 700; border-bottom: 0; }
+    .folha .rodape-folha { margin-top: 1.4rem; font-size: 0.8rem; color: var(--texto-suave); }
+    .barra-acoes { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .barra-acoes .botao { width: auto; margin-top: 0; }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; }
+      #topo, #menu, #area-form, #titulo-pagina, #descricao-pagina, .barra-acoes, #mensagem, #erro-relatorio { display: none !important; }
+      .conteudo { max-width: none; padding: 0; }
+      .folha { border: 0; padding: 0; margin: 0; }
+      .folha h3 { break-after: avoid; }
+      .folha table { break-inside: auto; }
+      .folha tr { break-inside: avoid; }
+      .folha .caixa-resumo { border: 1px solid #cfe3de; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    /* ===== FIM: ESTILO DO RELATÓRIO ===== */
+  </style>
 </head>
 <!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
 
@@ -26,20 +56,29 @@
 
   <!-- ===== INÍCIO: CONTEÚDO ===== -->
   <main class="conteudo">
-    <h2 class="titulo-tela">Relatório em PDF</h2>
-    <p class="descricao">Resumo mensal para imprimir e enviar ao contador. Somente o Gestor gera.</p>
+    <h2 class="titulo-tela" id="titulo-pagina">Relatório em PDF</h2>
+    <p class="descricao" id="descricao-pagina">Resumo mensal para enviar ao contador. Escolha o mês, gere o relatório e use <strong>Imprimir / Salvar como PDF</strong>. Somente o Gestor gera.</p>
 
     <!-- ===== INÍCIO: FORMULÁRIO ===== -->
     <section class="janela" id="area-form">
       <form id="form-lancamento" novalidate>
         <label for="mes">Mês do relatório</label>
-        <input id="mes" type="month" >
+        <input id="mes" type="month">
 
-        <p id="mensagem" class="aviso" role="status" hidden></p>
-        <button type="submit" class="botao botao-principal">Gerar PDF</button>
+        <p id="erro-relatorio" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-principal" id="btn-gerar">Gerar relatório</button>
       </form>
     </section>
     <!-- ===== FIM: FORMULÁRIO ===== -->
+
+    <!-- ===== INÍCIO: RELATÓRIO ===== -->
+    <section id="area-relatorio" hidden>
+      <div class="barra-acoes">
+        <button type="button" class="botao botao-principal" id="btn-imprimir">Imprimir / Salvar como PDF</button>
+      </div>
+      <article class="folha" id="folha"></article>
+    </section>
+    <!-- ===== FIM: RELATÓRIO ===== -->
 
   </main>
   <!-- ===== FIM: CONTEÚDO ===== -->
