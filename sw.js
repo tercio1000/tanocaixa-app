@@ -11,7 +11,7 @@
 ============================================================ */
 
 /* ===== INÍCIO: CONFIGURAÇÃO ===== */
-const VERSAO_CACHE = "tanocaixa-v12";
+const VERSAO_CACHE = "tanocaixa-v13";
 
 const ARQUIVOS = [
   "index.html",
@@ -21,6 +21,7 @@ const ARQUIVOS = [
   "componentes/comum.js",
   "componentes/alerta.js",
   "componentes/pwa.js",
+  "componentes/push.js",
   "componentes/config.js",
   "componentes/vendor/supabase.js",
   "icones/icone-192.png",
@@ -87,5 +88,38 @@ self.addEventListener("fetch", (evento) => {
   );
 });
 /* ===== FIM: RESPOSTA AOS PEDIDOS ===== */
+
+/* ===== INÍCIO: NOTIFICAÇÕES (PUSH) ===== */
+/* Mostra o aviso de vencimento mesmo com o app fechado. */
+self.addEventListener("push", (evento) => {
+  let dados = {};
+  try { dados = evento.data ? evento.data.json() : {}; } catch (e) { dados = {}; }
+  const titulo = dados.titulo || "Tanocaixa App";
+  evento.waitUntil(
+    self.registration.showNotification(titulo, {
+      body: dados.texto || "Você tem contas perto do vencimento.",
+      icon: "icones/icone-192.png",
+      badge: "icones/icone-192.png",
+      tag: dados.tag || "vencimentos",
+      renotify: true,
+      data: { url: dados.url || "telas/agenda.html" }
+    })
+  );
+});
+
+/* Ao tocar no aviso, abre (ou traz para frente) a agenda. */
+self.addEventListener("notificationclick", (evento) => {
+  evento.notification.close();
+  const destino = new URL((evento.notification.data && evento.notification.data.url) || "telas/agenda.html", self.registration.scope).href;
+  evento.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((janelas) => {
+      for (const j of janelas) {
+        if (j.url.startsWith(self.registration.scope) && "focus" in j) { j.navigate(destino); return j.focus(); }
+      }
+      return self.clients.openWindow(destino);
+    })
+  );
+});
+/* ===== FIM: NOTIFICAÇÕES (PUSH) ===== */
 
 /* FIM DO ARQUIVO: app/sw.js */

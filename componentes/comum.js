@@ -208,6 +208,11 @@ function formatarMoeda(valor) {
   const script = document.createElement("script");
   script.src = new URL("pwa.js", PASTA_COMUM).href;
   document.head.appendChild(script);
+
+  /* Botão "Ativar avisos no celular" (notificações de vencimento). */
+  const avisos = document.createElement("script");
+  avisos.src = new URL("push.js", PASTA_COMUM).href;
+  document.head.appendChild(avisos);
 })();
 /* ===== FIM: CARREGAR PWA ===== */
 
