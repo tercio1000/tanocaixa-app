@@ -37,7 +37,8 @@ const TELAS = [
   { id: "agenda",       nome: "Agenda",            arquivo: "agenda.html",       perfis: TODOS },
   { id: "historico",    nome: "Histórico",         arquivo: "historico.html",    perfis: ["gestor"] },
   { id: "relatorios",   nome: "Relatório PDF",     arquivo: "relatorios.html",   perfis: ["gestor"] },
-  { id: "usuarios",     nome: "Usuários",          arquivo: "usuarios.html",     perfis: ["gestor"] }
+  { id: "usuarios",     nome: "Usuários",          arquivo: "usuarios.html",     perfis: ["gestor"] },
+  { id: "assinatura",   nome: "Assinatura",        arquivo: "assinatura.html",   perfis: ["gestor"] }
 ];
 /* ===== FIM: LISTA DE TELAS DO MENU ===== */
 
@@ -213,6 +214,11 @@ function formatarMoeda(valor) {
   const avisos = document.createElement("script");
   avisos.src = new URL("push.js", PASTA_COMUM).href;
   document.head.appendChild(avisos);
+
+  /* Aviso de teste grátis / assinatura / modo só leitura. */
+  const assinatura = document.createElement("script");
+  assinatura.src = new URL("assinatura-aviso.js", PASTA_COMUM).href;
+  document.head.appendChild(assinatura);
 })();
 /* ===== FIM: CARREGAR PWA ===== */
 

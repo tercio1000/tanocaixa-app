@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/assinatura.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Situação do teste grátis / assinatura e escolha do plano
+          (mensal ou anual). O pagamento é feito na página segura do Asaas
+          (Pix, boleto ou cartão).
+  ACESSO: somente Gestor.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Assinatura | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+  <style>
+    .grade-planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .plano { text-align: center; }
+    .plano h3 { margin: 0 0 0.2rem; }
+    .plano .preco { font-size: 1.7rem; font-weight: 700; color: var(--principal-escuro); margin: 0.2rem 0; }
+    .plano .detalhe { color: var(--texto-suave); font-size: 0.85rem; min-height: 2.4em; }
+    .estado-caixa { font-size: 1.05rem; }
+  </style>
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: TOPO E MENU (montados por comum.js) ===== -->
+  <header class="barra-topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <!-- ===== FIM: TOPO E MENU ===== -->
+
+  <!-- ===== INÍCIO: CONTEÚDO ===== -->
+  <main class="conteudo">
+    <h2 class="titulo-tela">Assinatura</h2>
+    <p class="descricao">Teste grátis de 30 dias, sem cartão. Depois, escolha o plano que preferir.</p>
+
+    <section class="janela">
+      <p class="estado-caixa" id="estado-caixa">Carregando…</p>
+    </section>
+
+    <p id="erro-assinatura" class="erro" role="alert" hidden></p>
+
+    <!-- ===== INÍCIO: PLANOS ===== -->
+    <section id="area-planos" hidden>
+      <h3 style="margin-bottom:0;">Escolha seu plano</h3>
+      <p class="descricao" style="margin-top:0.2rem;">Vale para a empresa toda, com todos os usuários. Pague com Pix, boleto ou cartão.</p>
+      <div class="grade-planos">
+        <div class="janela plano">
+          <h3>Mensal</h3>
+          <p class="preco" id="preco-mensal">—</p>
+          <p class="detalhe">Renova todo mês. Cancele quando quiser.</p>
+          <button type="button" class="botao botao-principal" id="btn-mensal">Assinar mensal</button>
+        </div>
+        <div class="janela plano">
+          <h3>Anual</h3>
+          <p class="preco" id="preco-anual">—</p>
+          <p class="detalhe" id="detalhe-anual">Pago uma vez por ano.</p>
+          <button type="button" class="botao botao-principal" id="btn-anual">Assinar anual</button>
+        </div>
+      </div>
+      <p class="aviso">Você será levado à página segura do Asaas para pagar. Depois do pagamento, volte ao app: a liberação é automática.</p>
+    </section>
+    <!-- ===== FIM: PLANOS ===== -->
+
+  </main>
+  <!-- ===== FIM: CONTEÚDO ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="assinatura.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/assinatura.html -->
