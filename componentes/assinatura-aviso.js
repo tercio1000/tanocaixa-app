@@ -6,8 +6,8 @@
              - teste terminando (7 dias ou menos);
              - pagamento em atraso (dentro da carência);
              - modo "só leitura" (teste ou assinatura terminou).
-           No modo só leitura, esconde os botões de salvar, editar e
-           excluir. A proteção de verdade está no banco; isto só evita
+           No modo só leitura, esconde os formulários de lançamento e os
+           botões de editar e excluir. A proteção de verdade está no banco; isto só evita
            confusão na tela.
 ============================================================ */
 
@@ -41,6 +41,13 @@ function aplicarModoSomenteLeitura() {
   estilo.textContent =
     "main form button[type=submit], main td .botao-mini, main .acoes button { display: none !important; }";
   document.head.appendChild(estilo);
+
+  /* Esconde a janela inteira dos formulários de lançamento (os campos não servem de nada). */
+  document.querySelectorAll("main form").forEach((form) => {
+    if (!form.querySelector("button[type=submit]")) return;
+    const janela = form.closest(".janela") || form;
+    janela.style.display = "none";
+  });
 }
 
 async function mostrarAvisoDeAssinatura() {
