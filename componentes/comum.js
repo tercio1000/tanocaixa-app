@@ -215,6 +215,11 @@ function formatarMoeda(valor) {
   avisos.src = new URL("push.js", PASTA_COMUM).href;
   document.head.appendChild(avisos);
 
+  /* Versão dos Termos e tela de aceite para quem ainda não aceitou. */
+  const termos = document.createElement("script");
+  termos.src = new URL("termos-aviso.js", PASTA_COMUM).href;
+  document.head.appendChild(termos);
+
   /* Aviso de teste grátis / assinatura / modo só leitura. */
   const assinatura = document.createElement("script");
   assinatura.src = new URL("assinatura-aviso.js", PASTA_COMUM).href;

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/privacidade.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Política de Privacidade (LGPD) do Tanocaixa App. Página pública (sem login e sem menu).
+  VERSÃO DOS TEXTOS: 2026-12-13 (texto provisório, até a revisão do advogado).
+  ATENÇÃO: ao mudar o texto de verdade, mude também VERSAO_TERMOS em
+           app/componentes/termos-aviso.js, para todos aceitarem de novo.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Política de Privacidade | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+  <main class="pagina-texto">
+    <h1 class="logo logo-pequeno">Tanocaixa <span>App</span></h1>
+
+    <h1>Política de Privacidade</h1>
+    <p class="versao">Versão 2026-12-13 &middot; Terel Engenharia, CNPJ 45.076.531/0001-04 &middot; privacidade@tanocaixaapp.com.br</p>
+    <p>Esta Política explica como o Tanocaixa App trata dados pessoais, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+
+    <h2>1. Quem é o responsável</h2>
+    <p>O controlador dos dados é a Terel Engenharia, CNPJ 45.076.531/0001-04. O encarregado de dados é Tercio Maia Sanches, e o canal para assuntos de privacidade é privacidade@tanocaixaapp.com.br.</p>
+
+    <h2>2. Quais dados tratamos</h2>
+    <table>
+      <tr><th>Tipo</th><th>Exemplos</th></tr>
+      <tr><td>Conta</td><td>Nome, e-mail, telefone, CPF (quando informado), perfil de acesso</td></tr>
+      <tr><td>Empresa</td><td>Nome e CNPJ</td></tr>
+      <tr><td>Dados financeiros</td><td>Recebimentos, pagamentos, contas fixas e parceladas, notas fiscais, observações</td></tr>
+      <tr><td>Histórico</td><td>Quem fez cada ação, quando e o que mudou</td></tr>
+      <tr><td>Aparelho e acesso</td><td>Identificador de notificação do aparelho (push), registros de acesso, dados de sessão guardados no navegador</td></tr>
+      <tr><td>Aceite</td><td>Versão dos Termos aceita e data do aceite</td></tr>
+      <tr><td>Cobrança</td><td>Nome, CNPJ e e-mail da empresa, enviados ao Asaas para criar a assinatura</td></tr>
+    </table>
+    <p>O usuário pode registrar nomes de clientes e fornecedores. Sobre esses dados de terceiros, a empresa do usuário é a responsável, e nós apenas os guardamos para prestar o serviço. Não recebemos dados de cartão: o pagamento é feito direto no Asaas.</p>
+
+    <h2>3. Para que usamos os dados</h2>
+    <table>
+      <tr><th>Finalidade</th><th>Base legal (LGPD, art. 7)</th></tr>
+      <tr><td>Criar a conta, prestar o serviço e mostrar os dados à empresa</td><td>Execução do contrato</td></tr>
+      <tr><td>Cobrar a assinatura e liberar o acesso</td><td>Execução do contrato</td></tr>
+      <tr><td>Enviar avisos de vencimento e e-mails do serviço, como confirmação de cadastro</td><td>Execução do contrato</td></tr>
+      <tr><td>Notificações push no celular</td><td>Consentimento, dado ao ativar os avisos, e que pode ser retirado a qualquer momento</td></tr>
+      <tr><td>Guardar registros financeiros, fiscais e de acesso exigidos por lei</td><td>Cumprimento de obrigação legal</td></tr>
+      <tr><td>Segurança, prevenção a fraude e melhoria do serviço</td><td>Legítimo interesse</td></tr>
+    </table>
+    <p>Não vendemos dados e não enviamos publicidade de terceiros.</p>
+
+    <h2>4. Com quem compartilhamos</h2>
+    <p>Usamos empresas parceiras para o serviço funcionar. Elas tratam os dados apenas para essa finalidade:</p>
+    <ul>
+      <li><strong>Supabase:</strong> banco de dados e login.</li>
+      <li><strong>Resend:</strong> envio dos e-mails do aplicativo.</li>
+      <li><strong>Asaas:</strong> cobrança e pagamento da assinatura.</li>
+      <li><strong>GitHub Pages:</strong> hospedagem das páginas do site.</li>
+      <li><strong>ImprovMX:</strong> encaminhamento do e-mail de contato.</li>
+      <li><strong>Serviços de notificação do navegador e do aparelho</strong> (por exemplo, Google e Apple), para entregar os avisos push.</li>
+    </ul>
+    <p>Podemos também compartilhar dados com autoridades quando a lei exigir.</p>
+
+    <h2>5. Transferência para fora do Brasil</h2>
+    <p>Alguns desses parceiros guardam dados em servidores fora do Brasil. Quando isso acontece, buscamos parceiros que ofereçam proteção compatível com a LGPD, como prevê o art. 33 da lei.</p>
+
+    <h2>6. Como protegemos os dados</h2>
+    <ul>
+      <li>a conexão com o aplicativo usa HTTPS;</li>
+      <li>cada empresa só enxerga os próprios dados, e cada perfil só faz o que a permissão dele autoriza;</li>
+      <li>as senhas não ficam guardadas em texto aberto;</li>
+      <li>chaves secretas ficam guardadas no servidor e não no aplicativo.</li>
+    </ul>
+    <p>Nenhum sistema é totalmente imune a falhas. Se houver um incidente que traga risco relevante, vamos avisar os titulares afetados e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.</p>
+
+    <h2>7. Por quanto tempo guardamos</h2>
+    <ul>
+      <li><strong>Enquanto a conta existir:</strong> guardamos os dados para prestar o serviço.</li>
+      <li><strong>Depois do cancelamento:</strong> mantemos os dados por 90 dias e depois excluímos ou anonimizamos.</li>
+      <li><strong>Exceções:</strong> registros que a lei manda guardar, como dados de cobrança e registros de acesso, ficam pelo prazo legal.</li>
+    </ul>
+
+    <h2>8. Seus direitos</h2>
+    <p>O titular dos dados pode pedir, a qualquer momento:</p>
+    <ul>
+      <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+      <li>correção de dados incompletos ou errados;</li>
+      <li>anonimização, bloqueio ou exclusão de dados desnecessários ou tratados fora da lei;</li>
+      <li>portabilidade dos dados;</li>
+      <li>informação sobre com quem compartilhamos;</li>
+      <li>retirada do consentimento, como desligar as notificações push;</li>
+      <li>oposição a um tratamento feito sem seu consentimento, quando houver irregularidade.</li>
+    </ul>
+    <p>Para pedir, escreva para privacidade@tanocaixaapp.com.br. Respondemos em até 15 dias. Quem não ficar satisfeito pode reclamar à ANPD.</p>
+
+    <h2>9. Crianças e adolescentes</h2>
+    <p>O Tanocaixa é destinado a maiores de 18 anos e não coleta dados de menores de forma intencional.</p>
+
+    <h2>10. Armazenamento no navegador</h2>
+    <p>O aplicativo guarda no navegador apenas o que é necessário para manter o login e o funcionamento, como a sessão e arquivos para abrir mais rápido. Não usamos cookies de publicidade nem rastreadores de terceiros.</p>
+
+    <h2>11. Mudanças nesta Política</h2>
+    <p>Podemos atualizar esta Política. Vamos avisar por e-mail ou dentro do aplicativo, e mudanças relevantes exigem novo aceite.</p>
+
+    <h2>12. Contato</h2>
+    <p>Privacidade e dados pessoais: privacidade@tanocaixaapp.com.br. Outros assuntos: contato@tanocaixaapp.com.br.</p>
+
+    <p class="rodape-texto">
+      <a href="termos.html">Termos de Uso</a> &middot;
+      <a href="javascript:history.length > 1 ? history.back() : (location.href = '../index.html')">Voltar</a>
+    </p>
+  </main>
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/privacidade.html -->

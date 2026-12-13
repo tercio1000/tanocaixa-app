@@ -183,6 +183,11 @@ function montarRelatorio(aaaaMm, dados) {
 
   /* Cabeçalho */
   const cab = el("div", null, "cabecalho-folha");
+  const marca = document.createElement("img");
+  marca.src = "../icones/icone-192.png";
+  marca.alt = "Tanocaixa";
+  marca.style.cssText = "width:42px;height:42px;border-radius:10px;float:right;margin-left:0.8rem;";
+  cab.appendChild(marca);
   cab.appendChild(el("h1", "Relatório mensal: " + nomeDoMes(aaaaMm)));
   const quem = empresa.nome + (empresa.cnpj ? " · CNPJ " + formatarCnpj(empresa.cnpj) : "");
   cab.appendChild(el("div", quem, "sub"));

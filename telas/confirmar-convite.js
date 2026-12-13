@@ -44,6 +44,8 @@ formConvite.addEventListener("submit", async (evento) => {
   if (!/^\S+@\S+\.\S+$/.test(email)) { mostrarErro("Digite o e-mail que recebeu o convite."); return; }
   if (senha.length < 8) { mostrarErro("A senha precisa ter pelo menos 8 caracteres."); return; }
   if (senha !== senha2) { mostrarErro("A confirmação não é igual à senha."); return; }
+  if (typeof VERSAO_TERMOS === "undefined") { mostrarErro("A página ainda está carregando. Aguarde um instante e tente de novo."); return; }
+  if (!document.getElementById("aceite").checked) { mostrarErro("Para criar o acesso, marque que leu e aceita os Termos de Uso e a Política de Privacidade."); return; }
 
   campoErro.hidden = true;
   botaoConvite.disabled = true;
@@ -53,7 +55,10 @@ formConvite.addEventListener("submit", async (evento) => {
     const { error } = await sb.auth.signUp({
       email: email,
       password: senha,
-      options: { emailRedirectTo: new URL("../index.html", window.location.href).href }
+      options: {
+        emailRedirectTo: new URL("../index.html", window.location.href).href,
+        data: { termos_versao: VERSAO_TERMOS }
+      }
     });
     if (error) { mostrarErro(traduzirErroConvite(error)); return; }
 

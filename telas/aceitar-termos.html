@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ARQUIVO: app/telas/aceitar-termos.html
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Tela de aceite dos Termos de Uso e da Política de
+          Privacidade, para quem já tem conta e ainda não aceitou a
+          versão atual. Sem menu.
+============================================================ -->
+<html lang="pt-BR">
+
+<!-- ===== INÍCIO: CABEÇALHO DA PÁGINA ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fc8b8">
+  <title>Aceitar os termos | Tanocaixa App</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+</head>
+<!-- ===== FIM: CABEÇALHO DA PÁGINA ===== -->
+
+<body>
+
+  <!-- ===== INÍCIO: ACEITE ===== -->
+  <main class="tela-login">
+    <section class="janela janela-login janela-larga">
+      <h1 class="logo">Tanocaixa <span>App</span></h1>
+      <p class="subtitulo">Antes de continuar, leia e aceite nossos termos.</p>
+
+      <form id="form-aceite" novalidate>
+        <p>Leia com calma os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Eles explicam como o app funciona, o que é responsabilidade de cada um e como cuidamos dos seus dados.</p>
+
+        <div class="aceite-termos">
+          <input id="aceite" type="checkbox">
+          <label for="aceite">Li e aceito os Termos de Uso e a Política de Privacidade.</label>
+        </div>
+
+        <p id="aceite-erro" class="erro" role="alert" hidden></p>
+
+        <button type="submit" class="botao botao-principal">Aceitar e continuar</button>
+        <button type="button" id="btn-sair" class="botao botao-link">Sair sem aceitar</button>
+      </form>
+    </section>
+  </main>
+  <!-- ===== FIM: ACEITE ===== -->
+
+  <!-- ===== INÍCIO: SCRIPTS ===== -->
+  <script src="../componentes/comum.js"></script>
+  <script src="aceitar-termos.js"></script>
+  <!-- ===== FIM: SCRIPTS ===== -->
+
+</body>
+</html>
+<!-- FIM DO ARQUIVO: app/telas/aceitar-termos.html -->

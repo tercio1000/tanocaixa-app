@@ -42,9 +42,35 @@ h2 { font-size: 1.1rem; margin: 1.4rem 0 0.7rem; }
 .logo { margin: 0; font-size: 1.7rem; color: var(--principal-escuro); }
 .logo span { color: var(--texto); font-weight: 400; }
 .logo-pequeno { font-size: 1.2rem; }
+/* Símbolo do Tanocaixa (o "T") ao lado do nome, em todas as telas. */
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.45em;
+  vertical-align: middle;
+  background: url("../icones/icone-192.png") center / cover no-repeat;
+  border-radius: 22%;
+}
 .subtitulo { color: var(--texto-suave); margin: 0.3rem 0 1.4rem; }
 .erro { color: var(--erro); font-size: 0.9rem; margin: 0.5rem 0; }
 /* ===== FIM: LOGO E TEXTOS ===== */
+
+/* ===== INÍCIO: ACEITE DOS TERMOS E PÁGINAS DE TEXTO ===== */
+.aceite-termos { display: flex; align-items: flex-start; gap: 0.6rem; margin: 1rem 0 0.4rem; font-size: 0.9rem; line-height: 1.4; }
+.aceite-termos input { width: 1.2rem; height: 1.2rem; margin: 0.1rem 0 0; flex: none; }
+.aceite-termos label { margin: 0; font-weight: 400; }
+.aceite-termos a { color: var(--principal-escuro); font-weight: 600; }
+.pagina-texto { max-width: 720px; margin: 0 auto; padding: 1.2rem 1rem 3rem; line-height: 1.6; }
+.pagina-texto h1 { font-size: 1.5rem; margin: 1rem 0 0.2rem; }
+.pagina-texto h2 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+.pagina-texto table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; font-size: 0.9rem; }
+.pagina-texto th, .pagina-texto td { border: 1px solid var(--borda); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.pagina-texto th { background: var(--verde); }
+.pagina-texto .versao { color: var(--texto-suave); font-size: 0.85rem; }
+.pagina-texto .rodape-texto { margin-top: 2rem; font-size: 0.9rem; }
+/* ===== FIM: ACEITE DOS TERMOS E PÁGINAS DE TEXTO ===== */
 
 /* ===== INÍCIO: JANELAS E LOGIN ===== */
 .janela {

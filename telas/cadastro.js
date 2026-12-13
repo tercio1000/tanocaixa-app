@@ -52,6 +52,8 @@ function validarCadastro() {
   if (soDigitos(valor("telefone")).length < 10) return "Digite o telefone com DDD.";
   if (document.getElementById("senha").value.length < 8) return "A senha precisa ter pelo menos 8 caracteres.";
   if (document.getElementById("senha").value !== document.getElementById("senha2").value) return "A confirmação não é igual à senha.";
+  if (typeof VERSAO_TERMOS === "undefined") return "A página ainda está carregando. Aguarde um instante e tente de novo.";
+  if (!document.getElementById("aceite").checked) return "Para criar a conta, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
   return "";
 }
 
@@ -97,7 +99,8 @@ document.getElementById("form-cadastro").addEventListener("submit", async (event
           empresa: valor("empresa"),
           cnpj: soDigitos(valor("cnpj")),
           cpf: soDigitos(valor("cpf")),
-          telefone: valor("telefone")
+          telefone: valor("telefone"),
+          termos_versao: VERSAO_TERMOS
         }
       }
     });

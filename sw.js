@@ -11,7 +11,7 @@
 ============================================================ */
 
 /* ===== INÍCIO: CONFIGURAÇÃO ===== */
-const VERSAO_CACHE = "tanocaixa-v15";
+const VERSAO_CACHE = "tanocaixa-v16";
 
 const ARQUIVOS = [
   "index.html",
@@ -23,6 +23,7 @@ const ARQUIVOS = [
   "componentes/pwa.js",
   "componentes/push.js",
   "componentes/assinatura-aviso.js",
+  "componentes/termos-aviso.js",
   "componentes/config.js",
   "componentes/vendor/supabase.js",
   "icones/icone-192.png",
@@ -38,6 +39,8 @@ const ARQUIVOS = [
   "telas/relatorios.html", "telas/relatorios.js",
   "telas/usuarios.html", "telas/usuarios.js",
   "telas/assinatura.html", "telas/assinatura.js",
+  "telas/termos.html", "telas/privacidade.html",
+  "telas/aceitar-termos.html", "telas/aceitar-termos.js",
   "telas/cadastro.html", "telas/cadastro.js",
   "telas/recuperar-senha.html", "telas/recuperar-senha.js",
   "telas/redefinir-senha.html", "telas/redefinir-senha.js",
