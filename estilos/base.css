@@ -207,6 +207,8 @@ td { padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--borda); }
 .tela-topo { align-items: flex-start; }
 .janela-larga { max-width: 460px; }
 .link-voltar { display: block; text-align: center; margin-top: 0.8rem; color: var(--texto-suave); font-size: 0.9rem; }
+.link-voltar a { color: var(--texto-suave); text-decoration: underline; }
+.link-voltar a:hover { color: var(--texto); }
 .botao-suave { background: var(--verde); color: var(--principal-escuro); font-weight: 600; }
 .botao-suave:hover { background: #d3eee5; }
 
