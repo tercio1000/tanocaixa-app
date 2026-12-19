@@ -15,7 +15,7 @@ const botaoAceitar = formAceite.querySelector("button[type=submit]");
 (async function exigirLogin() {
   const sb = await obterSupabase();
   const { data } = await sb.auth.getSession();
-  if (!data || !data.session) location.replace(new URL("../index.html", location.href).href);
+  if (!data || !data.session) location.replace(new URL("../entrar.html", location.href).href);
 })();
 /* ===== FIM: SÓ QUEM ESTÁ LOGADO ===== */
 
@@ -52,7 +52,7 @@ formAceite.addEventListener("submit", async (evento) => {
 /* ===== INÍCIO: SAIR ===== */
 document.getElementById("btn-sair").addEventListener("click", async () => {
   try { const sb = await obterSupabase(); await sb.auth.signOut(); } catch (e) { /* segue */ }
-  location.replace(new URL("../index.html", location.href).href);
+  location.replace(new URL("../entrar.html", location.href).href);
 });
 /* ===== FIM: SAIR ===== */
 

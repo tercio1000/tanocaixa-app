@@ -56,7 +56,7 @@ formConvite.addEventListener("submit", async (evento) => {
       email: email,
       password: senha,
       options: {
-        emailRedirectTo: new URL("../index.html", window.location.href).href,
+        emailRedirectTo: new URL("../entrar.html", window.location.href).href,
         data: { termos_versao: VERSAO_TERMOS }
       }
     });

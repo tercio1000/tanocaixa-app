@@ -1,0 +1,120 @@
+/* ============================================================
+   ARQUIVO: app/estilos/venda.css
+   PROJETO: Tanocaixa App
+   FUNÇÃO: Estilo da página de venda (index.html). Usa as mesmas cores
+           suaves do aplicativo (variáveis do base.css).
+============================================================ */
+
+/* ===== INÍCIO: BASE DA PÁGINA ===== */
+html { scroll-behavior: smooth; }
+.v-limite { max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
+.v-secao { padding: 3.2rem 0; }
+.v-secao h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+.v-intro { color: var(--texto-suave); max-width: 620px; margin: 0 0 1.6rem; }
+.v-fundo-verde { background: var(--verde); }
+a { color: var(--principal-escuro); }
+:focus-visible { outline: 3px solid #2f7f6f; outline-offset: 2px; border-radius: 6px; }
+/* ===== FIM: BASE DA PÁGINA ===== */
+
+/* ===== INÍCIO: BOTÕES ===== */
+.v-botao {
+  display: inline-block; font: inherit; font-weight: 700; text-decoration: none; text-align: center;
+  background: var(--principal); color: #12332c; border-radius: 12px; padding: 0.85rem 1.5rem;
+  box-shadow: var(--sombra); border: 2px solid transparent;
+}
+.v-botao:hover { background: var(--principal-escuro); }
+.v-botao-grande { font-size: 1.1rem; padding: 1rem 1.9rem; }
+.v-botao-claro { background: var(--janela); color: var(--texto); border-color: var(--borda); box-shadow: none; }
+.v-botao-claro:hover { background: var(--verde); }
+/* ===== FIM: BOTÕES ===== */
+
+/* ===== INÍCIO: TOPO ===== */
+.v-topo { background: rgba(246, 250, 249, 0.92); border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(6px); }
+.v-topo .v-limite { display: flex; align-items: center; justify-content: space-between; padding-top: 0.65rem; padding-bottom: 0.65rem; gap: 0.8rem; }
+.v-topo .logo { margin: 0; font-size: 1.25rem; }
+.v-topo nav { display: flex; align-items: center; gap: 1.1rem; }
+.v-topo nav a.v-link { color: var(--texto); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.v-topo nav a.v-link:hover { color: var(--principal-escuro); }
+.v-topo .v-botao { padding: 0.5rem 1rem; font-size: 0.95rem; }
+.v-topo .logo, .v-topo .v-botao, .v-topo a.v-link { white-space: nowrap; }
+@media (max-width: 640px) {
+  .v-topo nav a.v-link.v-oculta { display: none; }
+  .v-topo nav { gap: 0.8rem; }
+  .v-topo .logo { font-size: 1.1rem; }
+  .v-topo .v-botao { padding: 0.45rem 0.8rem; font-size: 0.9rem; }
+}
+/* ===== FIM: TOPO ===== */
+
+/* ===== INÍCIO: DESTAQUE (HERO) ===== */
+.v-hero { padding: 3.2rem 0 2.6rem; }
+.v-hero .v-limite { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.4rem; align-items: center; }
+.v-selo { display: inline-block; background: var(--verde); color: #2a6f61; font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
+.v-hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; letter-spacing: -0.02em; }
+.v-hero p.v-lead { font-size: 1.15rem; color: var(--texto-suave); margin: 0 0 1.5rem; max-width: 34em; }
+.v-acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+.v-nota { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--texto-suave); }
+@media (max-width: 860px) { .v-hero .v-limite { grid-template-columns: 1fr; } }
+
+/* Exemplo ilustrativo do app, desenhado só com HTML e CSS */
+.v-exemplo { background: var(--janela); border: 1px solid var(--borda); border-radius: 18px; box-shadow: 0 10px 30px rgba(60, 100, 90, 0.12); padding: 1.1rem; }
+.v-exemplo-topo { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 0.8rem; }
+.v-exemplo-topo small { font-weight: 400; color: var(--texto-suave); }
+.v-exemplo-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.v-caixa { background: var(--verde); border-radius: 12px; padding: 0.7rem 0.8rem; }
+.v-caixa span { display: block; font-size: 0.78rem; color: var(--texto-suave); }
+.v-caixa strong { font-size: 1.1rem; }
+.v-caixa.v-rosa { background: var(--rosa); }
+.v-caixa.v-azul { background: var(--azul); }
+.v-caixa.v-amarelo { background: var(--amarelo); }
+.v-exemplo-lista { margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.v-exemplo-lista li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--borda); }
+.v-exemplo-lista em { font-style: normal; color: var(--texto-suave); font-size: 0.8rem; }
+.v-legenda { margin: 0.7rem 0 0; font-size: 0.78rem; color: var(--texto-suave); text-align: center; }
+/* ===== FIM: DESTAQUE (HERO) ===== */
+
+/* ===== INÍCIO: BENEFÍCIOS ===== */
+.v-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.v-cartao { background: var(--janela); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.2rem; box-shadow: var(--sombra); }
+.v-cartao h3 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; }
+.v-cartao p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
+.v-icone { width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--verde); display: grid; place-items: center; font-size: 1.3rem; }
+/* ===== FIM: BENEFÍCIOS ===== */
+
+/* ===== INÍCIO: PASSOS ===== */
+.v-passos { counter-reset: passo; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.v-passos li { counter-increment: passo; background: var(--janela); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.2rem; }
+.v-passos li::before { content: counter(passo); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--principal); color: #12332c; font-weight: 800; margin-bottom: 0.6rem; }
+.v-passos h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.v-passos p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
+/* ===== FIM: PASSOS ===== */
+
+/* ===== INÍCIO: PREÇOS ===== */
+.v-precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; max-width: 760px; }
+.v-plano { background: var(--janela); border: 2px solid var(--borda); border-radius: 18px; padding: 1.5rem; text-align: center; box-shadow: var(--sombra); position: relative; }
+.v-plano.v-destaque { border-color: var(--principal); }
+.v-plano h3 { margin: 0; font-size: 1.1rem; }
+.v-plano .v-preco { font-size: 2.3rem; font-weight: 800; color: #2a6f61; margin: 0.4rem 0 0; letter-spacing: -0.02em; }
+.v-plano .v-preco small { font-size: 1rem; font-weight: 600; color: var(--texto-suave); }
+.v-plano p { margin: 0.3rem 0 0; color: var(--texto-suave); font-size: 0.92rem; }
+.v-faixa { position: absolute; top: -0.8rem; left: 50%; transform: translateX(-50%); background: var(--principal); color: #12332c; font-size: 0.78rem; font-weight: 800; padding: 0.2rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.v-inclui { list-style: none; padding: 0; margin: 1.4rem 0 0; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.4rem; }
+.v-inclui li::before { content: "✓"; color: #2a6f61; font-weight: 800; margin-right: 0.5rem; }
+/* ===== FIM: PREÇOS ===== */
+
+/* ===== INÍCIO: PERGUNTAS FREQUENTES ===== */
+.v-faq { max-width: 760px; }
+.v-faq details { background: var(--janela); border: 1px solid var(--borda); border-radius: 12px; padding: 0.2rem 1rem; margin-bottom: 0.6rem; }
+.v-faq summary { cursor: pointer; font-weight: 700; padding: 0.8rem 0; }
+.v-faq details p { margin: 0 0 0.9rem; color: var(--texto-suave); }
+/* ===== FIM: PERGUNTAS FREQUENTES ===== */
+
+/* ===== INÍCIO: CHAMADA FINAL E RODAPÉ ===== */
+.v-final { text-align: center; }
+.v-final p { color: var(--texto-suave); margin: 0 auto 1.4rem; max-width: 520px; }
+.v-rodape { border-top: 1px solid var(--borda); padding: 1.6rem 0 2.2rem; font-size: 0.88rem; color: var(--texto-suave); }
+.v-rodape .v-limite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+.v-rodape a { color: var(--texto-suave); }
+.v-rodape nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+/* ===== FIM: CHAMADA FINAL E RODAPÉ ===== */
+
+/* FIM DO ARQUIVO: app/estilos/venda.css */

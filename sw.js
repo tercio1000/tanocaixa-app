@@ -11,13 +11,15 @@
 ============================================================ */
 
 /* ===== INÍCIO: CONFIGURAÇÃO ===== */
-const VERSAO_CACHE = "tanocaixa-v16";
+const VERSAO_CACHE = "tanocaixa-v17";
 
 const ARQUIVOS = [
   "index.html",
+  "entrar.html",
   "principal.js",
   "manifest.webmanifest",
   "estilos/base.css",
+  "estilos/venda.css",
   "componentes/comum.js",
   "componentes/alerta.js",
   "componentes/pwa.js",

@@ -23,7 +23,7 @@ const VERSAO_TERMOS = "2026-12-13";
   try {
     const tela = location.pathname.split("/").pop().replace(".html", "");
     /* Telas públicas: não pedem aceite. */
-    const PUBLICAS = ["", "index", "termos", "privacidade", "aceitar-termos", "cadastro",
+    const PUBLICAS = ["", "index", "entrar", "termos", "privacidade", "aceitar-termos", "cadastro",
       "confirmar-convite", "recuperar-senha", "redefinir-senha"];
     if (PUBLICAS.includes(tela)) return;
 

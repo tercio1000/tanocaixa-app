@@ -3,7 +3,7 @@
   "short_name": "Tanocaixa",
   "description": "Controle financeiro simples para microempresários.",
   "lang": "pt-BR",
-  "start_url": "index.html",
+  "start_url": "entrar.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6faf9",

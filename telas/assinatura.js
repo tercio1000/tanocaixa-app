@@ -43,12 +43,20 @@ function textoDoEstado(s) {
 async function carregar() {
   try {
     const sb = await obterSupabase();
-    const [situacao, planos] = await Promise.all([
+    const [situacao, planos, numero] = await Promise.all([
       sb.rpc("situacao_assinatura"),
-      sb.from("planos").select("ciclo,valor")
+      sb.from("planos").select("ciclo,valor"),
+      sb.rpc("numero_do_cliente")
     ]);
     if (situacao.error) throw situacao.error;
     if (planos.error) throw planos.error;
+
+    /* Número do cliente (por empresa). Se ainda não existir no banco, só não mostra. */
+    if (!numero.error && typeof numero.data === "string" && numero.data) {
+      const caixaNumero = document.getElementById("numero-cliente");
+      caixaNumero.textContent = "Número do cliente: " + numero.data + " (informe este número ao falar com o suporte)";
+      caixaNumero.hidden = false;
+    }
 
     const s = situacao.data && situacao.data[0];
     document.getElementById("estado-caixa").textContent = s ? textoDoEstado(s) : "Não foi possível ler a situação.";

@@ -93,7 +93,7 @@ document.getElementById("form-cadastro").addEventListener("submit", async (event
       password: document.getElementById("senha").value,
       options: {
         /* Depois de confirmar, a pessoa volta para a tela de entrada. */
-        emailRedirectTo: new URL("../index.html", window.location.href).href,
+        emailRedirectTo: new URL("../entrar.html", window.location.href).href,
         data: {
           nome: valor("nome"),
           empresa: valor("empresa"),

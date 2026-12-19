@@ -110,7 +110,7 @@ function limparSessao() {
 }
 
 function irParaLogin(motivo) {
-  const destino = new URL("index.html", RAIZ_COMUM);
+  const destino = new URL("entrar.html", RAIZ_COMUM);
   if (motivo) destino.searchParams.set("motivo", motivo);
   window.location.replace(destino.href);
 }
