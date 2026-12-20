@@ -1,0 +1,25 @@
+/* ============================================================
+   ARQUIVO: app/estilos/blog.css
+   PROJETO: Tanocaixa App
+   FUNÇÃO: Estilo das páginas do blog (usa venda.css e base.css).
+============================================================ */
+
+/* ===== INÍCIO: ARTIGO ===== */
+.b-artigo { max-width: 720px; padding-top: 2rem; padding-bottom: 2.5rem; }
+.b-artigo h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.4rem 0 0.4rem; letter-spacing: -0.01em; }
+.b-artigo h2 { font-size: 1.25rem; margin: 1.8rem 0 0.4rem; }
+.b-artigo p { font-size: 1.05rem; line-height: 1.7; margin: 0.8rem 0; }
+.b-data { color: var(--texto-suave); font-size: 0.92rem; }
+.b-voltar { margin: 0; font-size: 0.92rem !important; }
+/* ===== FIM: ARTIGO ===== */
+
+/* ===== INÍCIO: LISTA E CONVITE ===== */
+.b-lista { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.b-lista li { background: var(--janela); border: 1px solid var(--borda); border-radius: 14px; padding: 1.1rem 1.2rem; margin-bottom: 0.9rem; box-shadow: var(--sombra); }
+.b-lista a { text-decoration: none; font-size: 1.1rem; }
+.b-lista span { color: var(--texto-suave); font-size: 0.95rem; }
+.b-convite { background: var(--verde); border-radius: 16px; padding: 1.4rem; margin-top: 2.2rem; text-align: center; }
+.b-convite h2 { margin: 0 0 0.3rem; }
+.b-convite p { margin: 0 0 1rem; }
+/* ===== FIM: LISTA E CONVITE ===== */
+/* FIM DO ARQUIVO: app/estilos/blog.css */
