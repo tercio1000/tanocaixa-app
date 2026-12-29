@@ -3,7 +3,8 @@
    PROJETO: Tanocaixa App
    FUNÇÃO: Lógica da tela de Contas fixas, ligada ao Supabase:
            cadastrar, listar, editar, ativar/desativar e excluir.
-           Mostra o próximo vencimento de cada conta.
+           Mostra o próximo vencimento de cada conta e, se a conta tem prazo
+           (quantidade de parcelas), em que parcela ela está.
    PERMISSÕES (valem no banco; aqui só escondemos o que não cabe ao perfil):
      - Só o Gestor cadastra, edita e exclui.
      - Os demais perfis apenas visualizam.
@@ -46,8 +47,10 @@ function somarMeses(iso, meses) {
   return ano + "-" + doisDigitos(mes) + "-" + doisDigitos(Math.min(d, ultimoDia));
 }
 
-/* Primeiro vencimento que cai hoje ou depois de hoje. */
-function proximoVencimento(primeiro, recorrencia) {
+/* Primeiro vencimento que cai hoje ou depois de hoje.
+   Devolve a data e o número da parcela (1, 2, 3...).
+   Se a conta tem quantidade de parcelas e todas já passaram, devolve encerrada. */
+function proximoVencimento(primeiro, recorrencia, totalParcelas) {
   const passo = MESES_POR_RECORRENCIA[recorrencia] || 1;
   const hoje = hojeISO();
   let n = 0;
@@ -56,14 +59,16 @@ function proximoVencimento(primeiro, recorrencia) {
     n += 1;
     data = somarMeses(primeiro, n * passo);
   }
-  return data;
+  const encerrada = Boolean(totalParcelas) && n >= totalParcelas;
+  return { data: data, parcela: n + 1, encerrada: encerrada };
 }
 
 function traduzirErro(erro) {
   const msg = String((erro && (erro.message || erro.details)) || "");
   const codigo = erro && erro.code;
   if (codigo === "42501" || /permission denied|row-level security/i.test(msg)) return "Você não tem permissão para esta ação.";
-  if (/check constraint|violates/i.test(msg)) return "Confira os dados informados (o valor precisa ser maior que zero).";
+  if (erro && erro.code === "42703" || /num_parcelas/i.test(msg) && /column/i.test(msg)) return "O banco ainda não foi atualizado para a quantidade de parcelas. Avise o suporte.";
+  if (/check constraint|violates/i.test(msg)) return "Confira os dados informados (valor maior que zero e parcelas entre 1 e 600).";
   return "Não foi possível concluir. Confira sua internet e tente de novo.";
 }
 /* ===== FIM: DATAS E TEXTOS ===== */
@@ -111,20 +116,28 @@ function desenharLista(linhas) {
   let porMesCentavos = 0;
   let qtdAtivas = 0;
   linhas.forEach((linha) => {
-    if (linha.ativa) {
+    const prox = proximoVencimento(linha.vencimento, linha.recorrencia, linha.num_parcelas);
+    const emAndamento = linha.ativa && !prox.encerrada;
+    if (emAndamento) {
       qtdAtivas += 1;
       porMesCentavos += Math.round(Number(linha.valor) * 100) / (MESES_POR_RECORRENCIA[linha.recorrencia] || 1);
     }
 
     const tr = document.createElement("tr");
-    if (!linha.ativa) tr.style.opacity = "0.55";
+    if (!emAndamento) tr.style.opacity = "0.55";
 
     const tdData = document.createElement("td");
-    tdData.textContent = linha.ativa ? dataBR(proximoVencimento(linha.vencimento, linha.recorrencia)) : "—";
+    tdData.textContent = emAndamento ? dataBR(prox.data) : "—";
 
     const tdNome = document.createElement("td");
     tdNome.textContent = linha.nome;
-    const detalhes = [linha.ativa ? "" : "Inativa", linha.observacao].filter(Boolean).join(" · ");
+    let textoParcela = "";
+    if (linha.num_parcelas) {
+      textoParcela = prox.encerrada
+        ? "Encerrada (" + linha.num_parcelas + " parcelas)"
+        : "Parcela " + prox.parcela + " de " + linha.num_parcelas;
+    }
+    const detalhes = [linha.ativa ? "" : "Inativa", textoParcela, linha.observacao].filter(Boolean).join(" · ");
     if (detalhes) {
       const sub = document.createElement("div");
       sub.className = "sub";
@@ -165,7 +178,7 @@ async function carregarLista() {
     const sb = await obterSupabase();
     const { data, error } = await sb
       .from(TABELA)
-      .select("id, nome, valor, vencimento, recorrencia, ativa, observacao")
+      .select("id, nome, valor, vencimento, recorrencia, ativa, observacao, num_parcelas")
       .order("ativa", { ascending: false })
       .order("nome", { ascending: true });
     if (error) throw error;
@@ -195,6 +208,7 @@ function iniciarEdicao(id) {
   document.getElementById("valor").value = linha.valor;
   document.getElementById("vencimento").value = linha.vencimento;
   document.getElementById("recorrencia").value = linha.recorrencia;
+  document.getElementById("parcelas").value = linha.num_parcelas || "";
   document.getElementById("situacao").value = linha.ativa ? "ativa" : "inativa";
   document.getElementById("obs").value = linha.observacao || "";
   document.getElementById("titulo-form").textContent = "Editando conta fixa";
@@ -209,6 +223,11 @@ function validarFormulario() {
   const valor = parseFloat(document.getElementById("valor").value);
   if (!(valor > 0)) return "Informe um valor maior que zero.";
   if (!document.getElementById("vencimento").value) return "Informe a data do primeiro vencimento.";
+  const textoParcelas = document.getElementById("parcelas").value.trim();
+  if (textoParcelas) {
+    const q = Number(textoParcelas);
+    if (!Number.isInteger(q) || q < 1 || q > 600) return "A quantidade de parcelas deve ser um número inteiro entre 1 e 600, ou fique em branco.";
+  }
   return "";
 }
 
@@ -223,6 +242,7 @@ async function salvarConta(evento) {
     valor: Math.round(parseFloat(document.getElementById("valor").value) * 100) / 100,
     vencimento: document.getElementById("vencimento").value,
     recorrencia: document.getElementById("recorrencia").value,
+    num_parcelas: document.getElementById("parcelas").value.trim() ? parseInt(document.getElementById("parcelas").value, 10) : null,
     ativa: document.getElementById("situacao").value === "ativa",
     observacao: document.getElementById("obs").value.trim() || null
   };

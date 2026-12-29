@@ -52,6 +52,10 @@
           <option value="Anual">Anual</option>
         </select>
 
+        <label for="parcelas">Quantidade de parcelas (opcional)</label>
+        <input id="parcelas" type="number" step="1" min="1" max="600" inputmode="numeric" placeholder="Ex.: 12 (deixe em branco se não tem fim)">
+        <p class="sub">Use para contas com prazo, como o aluguel de um contrato de 30 meses. Em branco, a conta se repete sem data para acabar.</p>
+
         <label for="situacao">Situação</label>
         <select id="situacao">
           <option value="ativa">Ativa (aparece na agenda)</option>
@@ -91,7 +95,3 @@
   <script src="../componentes/comum.js"></script>
   <script src="contas-fixas.js"></script>
   <!-- ===== FIM: SCRIPTS ===== -->
-
-</body>
-</html>
-<!-- FIM DO ARQUIVO: app/telas/contas-fixas.html -->

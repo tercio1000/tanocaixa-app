@@ -27,7 +27,7 @@ const NOMES_TIPO = { entrada: "Entrada", saida: "Saída", outro: "Outro" };
 const CAMPOS = {
   recebimentos: [["cliente", "Cliente", "texto"], ["valor", "Valor", "moeda"], ["data", "Data", "data"], ["forma", "Forma", "texto"], ["observacao", "Observação", "texto"]],
   pagamentos: [["fornecedor", "Fornecedor", "texto"], ["valor", "Valor", "moeda"], ["data", "Data", "data"], ["categoria", "Categoria", "texto"], ["observacao", "Observação", "texto"]],
-  contas_fixas: [["nome", "Nome", "texto"], ["valor", "Valor", "moeda"], ["vencimento", "Vencimento", "data"], ["recorrencia", "Recorrência", "texto"], ["ativa", "Ativa", "bool"], ["observacao", "Observação", "texto"]],
+  contas_fixas: [["nome", "Nome", "texto"], ["valor", "Valor", "moeda"], ["vencimento", "Vencimento", "data"], ["recorrencia", "Recorrência", "texto"], ["num_parcelas", "Parcelas", "texto"], ["ativa", "Ativa", "bool"], ["observacao", "Observação", "texto"]],
   contas_parceladas: [["nome_compra", "Compra", "texto"], ["valor_total", "Valor total", "moeda"], ["num_parcelas", "Parcelas", "texto"], ["valor_parcela", "Valor da parcela", "moeda"], ["primeiro_vencimento", "1º vencimento", "data"], ["observacao", "Observação", "texto"]],
   notas_fiscais: [["numero", "Nº", "texto"], ["valor", "Valor", "moeda"], ["percentual_imposto", "Imposto", "pct"], ["data_emissao", "Emissão", "data"], ["observacao", "Observação", "texto"]],
   parcelas: [["numero", "Parcela", "texto"], ["vencimento", "Vencimento", "data"], ["valor", "Valor", "moeda"], ["paga", "Paga", "bool"], ["paga_em", "Paga em", "data"]]
