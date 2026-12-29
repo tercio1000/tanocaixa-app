@@ -1,0 +1,14 @@
+# ============================================================
+# ARQUIVO: robots.txt
+# PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+# FUNÇÃO: Diz aos buscadores (Google etc.) o que podem listar.
+#         A página de venda e o blog ficam abertos; as telas do
+#         aplicativo (que exigem login) ficam de fora.
+# ============================================================
+User-agent: *
+Allow: /
+Disallow: /telas/
+Disallow: /entrar.html
+
+Sitemap: https://tanocaixaapp.com.br/sitemap.xml
+# FIM DO ARQUIVO: robots.txt

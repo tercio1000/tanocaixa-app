@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+  ARQUIVO: sitemap.xml
+  PROJETO: Tanocaixa App (tanocaixaapp.com.br)
+  FUNÇÃO: Lista as páginas públicas para os buscadores encontrarem.
+  QUANDO MEXER: ao publicar um novo artigo no blog, incluir o
+                endereço dele aqui (um bloco <url> por página).
+============================================================ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tanocaixaapp.com.br/</loc></url>
+  <url><loc>https://tanocaixaapp.com.br/blog/</loc></url>
+  <url><loc>https://tanocaixaapp.com.br/blog/seu-negocio-nao-precisa-ser-perfeito.html</loc></url>
+  <url><loc>https://tanocaixaapp.com.br/blog/cinco-minutos-por-dia.html</loc></url>
+  <url><loc>https://tanocaixaapp.com.br/blog/conta-vencendo-sem-perder-o-sono.html</loc></url>
+</urlset>
+<!-- FIM DO ARQUIVO: sitemap.xml -->
